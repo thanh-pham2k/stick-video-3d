@@ -106,6 +106,71 @@ export const BEAN_SKIN_REGISTRY: Record<string, BeanSkinPalette> = {
     hairColor: '#251F1D',
     hairHighlight: '#5A4F4A',
   },
+  worn_coat: {
+    id: 'worn_coat',
+    label: 'Worn Overcoat',
+    roleTag: 'Áo Khoác Cũ',
+    torsoPrimary: '#574F45',
+    torsoShadow: '#3C362F',
+    collarType: 'v_button',
+    buttonCount: 3,
+    headBase: '#F5EFE4',
+    headShadow: '#C5B9A7',
+    hairColor: '#23201E',
+    hairHighlight: '#554E49',
+  },
+  baker_apron: {
+    id: 'baker_apron',
+    label: 'Baker Apron',
+    roleTag: 'Chủ Tiệm Bánh',
+    torsoPrimary: '#864E2E',
+    torsoShadow: '#5C321A',
+    collarType: 'v_button',
+    buttonCount: 0,
+    headBase: '#F7F2E8',
+    headShadow: '#C9BFA9',
+    hairColor: '#1E1A18',
+    hairHighlight: '#524842',
+  },
+  girl_dress: {
+    id: 'girl_dress',
+    label: 'Little Girl Dress',
+    roleTag: 'Cô Bé Xóm Nghèo',
+    torsoPrimary: '#C27053',
+    torsoShadow: '#944F38',
+    collarType: 'v_button',
+    buttonCount: 2,
+    headBase: '#F8F3EA',
+    headShadow: '#CBBFA9',
+    hairColor: '#231D1C',
+    hairHighlight: '#5A4E4A',
+  },
+  ragged_boy: {
+    id: 'ragged_boy',
+    label: 'Patched Ragged Shirt',
+    roleTag: 'Đứa Trẻ Lang Thang',
+    torsoPrimary: '#706B60',
+    torsoShadow: '#4E4A41',
+    collarType: 'v_button',
+    buttonCount: 0,
+    headBase: '#F4EDE0',
+    headShadow: '#C2B5A0',
+    hairColor: '#221E1C',
+    hairHighlight: '#524943',
+  },
+  hospital_gown: {
+    id: 'hospital_gown',
+    label: 'Hospital Patient Gown',
+    roleTag: 'Áo Bệnh Nhân',
+    torsoPrimary: '#B9D2E0',
+    torsoShadow: '#8FAEC0',
+    collarType: 'v_button',
+    buttonCount: 0,
+    headBase: '#F2EEE6',
+    headShadow: '#C2BCB1',
+    hairColor: '#2A2726',
+    hairHighlight: '#66605D',
+  },
 };
 
 const INK = '#111116';
@@ -204,6 +269,11 @@ function resolveDefaultOutfitAssetId(skin: SkinId): string | undefined {
   if (skin === 'soldier_olive' || skin === 'comrade_olive') return 'soldier_olive_torso';
   if (skin === 'son_slate_shirt') return 'son_slate_torso';
   if (skin === 'mother_brown_baba') return 'mother_baba_torso';
+  if (skin === 'worn_coat') return 'worn_coat_torso';
+  if (skin === 'baker_apron') return 'baker_apron_torso';
+  if (skin === 'girl_dress') return 'girl_dress_torso';
+  if (skin === 'ragged_boy') return 'ragged_boy_torso';
+  if (skin === 'hospital_gown') return 'hospital_gown_torso';
   return undefined;
 }
 
@@ -413,6 +483,8 @@ function renderBeanHair(
         ? 'mother_headscarf'
         : hairStyle === 'combed_side_part'
         ? 'son_hair'
+        : hairStyle === 'girl_pigtails'
+        ? 'girl_pigtails'
         : undefined;
     const assetId = svgOverrideId ?? defaultHairAsset;
     const ext = assetId ? getSvgAsset(assetId) : undefined;
@@ -785,18 +857,24 @@ export function renderBeanCharacterSvg(
 
   const shadowRx = (isSide ? 64 : 78) * s;
 
+  const isHospitalRest = pose.activeClip === 'hospital_rest';
+
   return `
     <g id="bean_char_${char.id}">
-      <!-- Soft grounded cast shadow -->
-      <ellipse cx="${f(pose.root.x)}" cy="${f(pose.root.y + 4)}" rx="${f(shadowRx)}" ry="${f(16 * s)}"
-               fill="#0A0908" opacity="0.38" />
+      <!-- Soft grounded cast shadow (omitted when tucked in hospital bed) -->
+      ${
+        !isHospitalRest
+          ? `<ellipse cx="${f(pose.root.x)}" cy="${f(pose.root.y + 4)}" rx="${f(shadowRx)}" ry="${f(16 * s)}"
+                      fill="#0A0908" opacity="0.38" />`
+          : ''
+      }
 
       <!-- Optional Backpack (External SVG mounted on back_pack socket in side-profile march) -->
       ${pose.backpack && isSide ? renderBackpack(char.id, j.pelvis, j.chest, pose.facing, s, pal, renderMode, mergedOverrides?.backpack, assetCounter) : ''}
 
-      <!-- Back Leg & Front Leg (Procedural 2-Bone IK black stick legs) -->
-      ${renderBeanLeg(j.hipBack, j.kneeBack, j.footBack, backFootDir, s, isSide)}
-      ${renderBeanLeg(j.hipFront, j.kneeFront, j.footFront, frontFootDir, s, isSide)}
+      <!-- Back Leg & Front Leg (Procedural 2-Bone IK black stick legs; hidden under blanket in hospital bed) -->
+      ${!isHospitalRest ? renderBeanLeg(j.hipBack, j.kneeBack, j.footBack, backFootDir, s, isSide) : ''}
+      ${!isHospitalRest ? renderBeanLeg(j.hipFront, j.kneeFront, j.footFront, frontFootDir, s, isSide) : ''}
 
       <!-- Rounded Bean Torso (External SVG Outfit on torso_center socket or Procedural) -->
       ${renderBeanTorso(pose, pal, char.id, renderMode, mergedOverrides?.outfit, assetCounter)}

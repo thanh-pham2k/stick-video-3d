@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1120" data-pivot="580,1080">
+  <defs>
+    <linearGradient id="hospWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8DA3AE" />
+      <stop offset="65%" stop-color="#768D99" />
+      <stop offset="100%" stop-color="#5B707C" />
+    </linearGradient>
+    <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2C45" />
+      <stop offset="62%" stop-color="#485370" />
+      <stop offset="100%" stop-color="#A67A62" />
+    </linearGradient>
+    <radialGradient id="windowLampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE6A8" stop-opacity="0.72" />
+      <stop offset="52%" stop-color="#F0A954" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F0A954" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Quiet Clinical Hospital Wall -->
+  <rect x="0" y="0" width="1160" height="1120" fill="url(#hospWall)" />
+  <!-- Lower wainscoting clinical dado band -->
+  <rect x="0" y="750" width="1160" height="370" fill="#5D737F" />
+  <rect x="0" y="746" width="1160" height="10" fill="#465963" />
+
+  <!-- Large Hospital Window looking out onto twilight courtyard & parked old bicycle! -->
+  <g transform="translate(474 220)">
+    <rect x="0" y="0" width="560" height="440" rx="8" fill="url(#twilightSky)" stroke="#243138" stroke-width="10" />
+
+    <!-- Distant dark city silhouettes outside -->
+    <rect x="6" y="250" width="120" height="184" fill="#232C3D" />
+    <rect x="136" y="220" width="150" height="214" fill="#1D2535" />
+    <rect x="300" y="264" width="110" height="170" fill="#252F42" />
+    <rect x="424" y="236" width="130" height="198" fill="#1E2636" />
+
+    <!-- Warm courtyard streetlamp outside window -->
+    <rect x="352" y="138" width="8" height="296" fill="#181D26" />
+    <path d="M 356 144 Q 320 132, 306 148" fill="none" stroke="#181D26" stroke-width="6" stroke-linecap="round" />
+    <circle cx="304" cy="154" r="10" fill="#FFF3C8" />
+    <circle cx="304" cy="176" r="126" fill="url(#windowLampGlow)" />
+
+    <!-- Courtyard ground outside window -->
+    <rect x="6" y="378" width="548" height="56" fill="#2E323D" />
+
+    <!-- Iconic Old Bicycle parked quietly below the streetlamp (seen through window!) -->
+    <g transform="translate(208 326) scale(0.42)">
+      <circle cx="64" cy="140" r="44" fill="none" stroke="#141820" stroke-width="9" />
+      <circle cx="220" cy="140" r="44" fill="none" stroke="#141820" stroke-width="9" />
+      <path d="M 64 140 L 132 140 L 198 78 L 112 78 Z" fill="none" stroke="#2D3642" stroke-width="9" stroke-linejoin="round" />
+      <path d="M 132 140 L 104 60 M 220 140 L 190 54" stroke="#2D3642" stroke-width="8" stroke-linecap="round" />
+      <rect x="196" y="42" width="52" height="36" rx="4" fill="#7D5A36" stroke="#141820" stroke-width="4" />
+    </g>
+
+    <!-- Soft sheer hospital curtains flanking window -->
+    <path d="M 6 6 L 74 6 Q 54 220, 66 434 L 6 434 Z" fill="#D4E2E8" opacity="0.62" />
+    <path d="M 554 6 L 486 6 Q 506 220, 494 434 L 554 434 Z" fill="#D4E2E8" opacity="0.62" />
+
+    <!-- Window frame crossbars -->
+    <rect x="275" y="0" width="10" height="440" fill="#35454E" />
+    <rect x="0" y="230" width="560" height="10" fill="#35454E" />
+    <!-- Window sill -->
+    <rect x="-18" y="438" width="596" height="20" rx="4" fill="#B8C9D1" stroke="#243138" stroke-width="5" />
+  </g>
+
+  <!-- Soft Cool-Warm Light Shaft Entering Hospital Window -->
+  <polygon points="484,230 1024,230 620,1080 60,1080" fill="#DFEEFA" opacity="0.08" />
+
+  <!-- IV Drip Stand (Cây Truyền Nước) on Left of Bed -->
+  <g transform="translate(182 356)">
+    <rect x="-4" y="20" width="8" height="690" fill="#A9BCC4" stroke="#1E282E" stroke-width="3.2" />
+    <rect x="-46" y="20" width="92" height="7" rx="3" fill="#A9BCC4" stroke="#1E282E" stroke-width="3" />
+    <!-- IV Saline Bag -->
+    <rect x="-56" y="34" width="32" height="68" rx="8" fill="#E6F4FA" stroke="#1E282E" stroke-width="3.2" />
+    <rect x="-52" y="62" width="24" height="36" rx="5" fill="#B8DFF0" opacity="0.72" />
+    <!-- Clear drip tube curving toward bed -->
+    <path d="M -40 102 C -40 240, 26 320, 96 420" fill="none" stroke="#DCECF2" stroke-width="3.2" opacity="0.72" />
+    <!-- Base legs -->
+    <rect x="-56" y="704" width="112" height="10" rx="4" fill="#6F828C" stroke="#1E282E" stroke-width="3" />
+  </g>
+
+  <!-- Quiet Bedside Cabinet with Water Cup -->
+  <g transform="translate(888 790)">
+    <rect x="0" y="0" width="146" height="270" rx="6" fill="#C4D4DC" stroke="#212B30" stroke-width="4.5" />
+    <rect x="14" y="20" width="118" height="58" rx="4" fill="#AFC2CC" stroke="#212B30" stroke-width="3" />
+    <rect x="54" y="45" width="38" height="7" rx="3" fill="#465861" />
+    <!-- Glass of water -->
+    <path d="M 46 -44 L 80 -44 L 76 -4 L 50 -4 Z" fill="#DDF0F7" stroke="#212B30" stroke-width="3" opacity="0.85" />
+  </g>
+</svg>

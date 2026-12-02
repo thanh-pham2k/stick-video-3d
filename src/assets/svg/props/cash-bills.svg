@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" data-pivot="48,34">
+  <defs>
+    <linearGradient id="billGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9AC4A0" />
+      <stop offset="100%" stop-color="#6B9A74" />
+    </linearGradient>
+  </defs>
+
+  <!-- Folded neat stack of banknotes -->
+  <rect x="10" y="20" width="74" height="36" rx="5" fill="#5B8864" stroke="#111116" stroke-width="3.4" />
+  <rect x="14" y="14" width="74" height="36" rx="5" fill="url(#billGrad)" stroke="#111116" stroke-width="3.6" />
+  <!-- Inner note border & oval medallion -->
+  <rect x="21" y="20" width="60" height="24" rx="2.5" fill="none" stroke="#3D6445" stroke-width="2" />
+  <ellipse cx="51" cy="32" rx="11" ry="8" fill="#BFE0C3" stroke="#3D6445" stroke-width="2" />
+  <rect x="47" y="14" width="8" height="36" fill="#E9D8A6" stroke="#111116" stroke-width="2.2" />
+</svg>

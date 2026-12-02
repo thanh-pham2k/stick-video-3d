@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" data-pivot="90,206">
+  <defs>
+    <radialGradient id="ragGrad" cx="38%" cy="32%" r="74%">
+      <stop offset="0%" stop-color="#8B867A" />
+      <stop offset="72%" stop-color="#706B60" />
+      <stop offset="100%" stop-color="#4F4B42" />
+    </radialGradient>
+  </defs>
+
+  <!-- Slightly slimmer patched tunic for hungry wandering boy in flashback -->
+  <path d="M 28 52 C 25 14, 155 14, 152 52 C 160 118, 155 194, 122 206 Q 90 214, 58 206 C 25 194, 20 118, 28 52 Z"
+        fill="url(#ragGrad)" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Cast shadow from head -->
+  <ellipse cx="90" cy="30" rx="50" ry="15" fill="#0B0908" opacity="0.25" />
+
+  <!-- Stretched crew neckline -->
+  <path d="M 62 34 Q 90 56, 118 34" fill="none" stroke="#111116" stroke-width="4.2" stroke-linecap="round" />
+
+  <!-- Stitched cloth patch on chest & hem -->
+  <rect x="46" y="88" width="32" height="28" rx="3" fill="#5D5549" stroke="#111116" stroke-width="2.8" />
+  <path d="M 42 96 L 50 96 M 42 108 L 50 108 M 74 96 L 82 96 M 74 108 L 82 108" stroke="#111116" stroke-width="2.2" stroke-linecap="round" />
+
+  <rect x="102" y="144" width="34" height="30" rx="3" fill="#635B4F" stroke="#111116" stroke-width="2.8" />
+  <path d="M 108 140 L 108 148 M 126 140 L 126 148" stroke="#111116" stroke-width="2.2" stroke-linecap="round" />
+</svg>

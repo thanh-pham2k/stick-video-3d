@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 70" data-pivot="55,36">
+  <defs>
+    <linearGradient id="loafCrust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6CA78" />
+      <stop offset="55%" stop-color="#DC9842" />
+      <stop offset="100%" stop-color="#A66421" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp golden Vietnamese Bánh Mì loaf -->
+  <path d="M 10 38 C 12 16, 40 12, 55 12 C 70 12, 98 16, 100 38 C 98 54, 72 58, 55 58 C 38 58, 12 54, 10 38 Z"
+        fill="url(#loafCrust)" stroke="#111116" stroke-width="4.2" stroke-linejoin="round" />
+  <!-- Top golden highlight & crispy diagonal slashes -->
+  <path d="M 24 23 Q 55 16, 86 23" fill="none" stroke="#FFF1C7" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+  <path d="M 30 34 Q 38 22, 46 20 M 48 36 Q 56 22, 64 20 M 66 34 Q 74 22, 82 20"
+        fill="none" stroke="#854916" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Paper half-wrapper band -->
+  <path d="M 42 13 L 66 13 L 64 57 L 44 57 Z" fill="#F5ECD8" stroke="#111116" stroke-width="2.6" opacity="0.9" />
+</svg>

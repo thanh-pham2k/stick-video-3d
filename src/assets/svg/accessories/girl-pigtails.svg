@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" data-pivot="110,110">
+  <defs>
+    <clipPath id="girlHeadClip">
+      <circle cx="110" cy="110" r="88" />
+    </clipPath>
+  </defs>
+
+  <!-- Twin cute side pigtails outside the head silhouette -->
+  <path d="M 26 78 C 4 86, 4 128, 22 138 C 32 128, 34 102, 34 86 Z"
+        fill="#231D1C" stroke="#111116" stroke-width="5.2" stroke-linejoin="round" />
+  <path d="M 194 78 C 216 86, 216 128, 198 138 C 188 128, 186 102, 186 86 Z"
+        fill="#231D1C" stroke="#111116" stroke-width="5.2" stroke-linejoin="round" />
+  <!-- Little red ribbon hair ties -->
+  <circle cx="28" cy="84" r="8" fill="#D45748" stroke="#111116" stroke-width="3.2" />
+  <circle cx="192" cy="84" r="8" fill="#D45748" stroke="#111116" stroke-width="3.2" />
+
+  <!-- Rounded bangs clipped neatly to spherical head -->
+  <g clip-path="url(#girlHeadClip)">
+    <path d="M 14 96 Q 62 76, 110 82 Q 158 76, 206 96 L 206 10 L 14 10 Z"
+          fill="#231D1C" stroke="#111116" stroke-width="4.5" />
+    <!-- Subtle bang highlight arc -->
+    <path d="M 52 54 Q 110 38, 168 54" fill="none" stroke="#5A4E4A" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+  </g>
+</svg>

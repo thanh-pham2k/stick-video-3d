@@ -1,8 +1,10 @@
+import breadManRaw from './bread-man.scene.json';
 import goldenDemoRaw from './golden-demo.scene.json';
 import hybridPocRaw from './hybrid-poc.scene.json';
 import vinnobrainDemoRaw from './vinnobrain-demo.scene.json';
 import type { SceneDocument } from '../engine/types';
 
+export const BREAD_MAN_SCENE: SceneDocument = breadManRaw as SceneDocument;
 export const HYBRID_POC_SCENE: SceneDocument = hybridPocRaw as SceneDocument;
 export const VINNOBRAIN_DEMO_SCENE: SceneDocument = vinnobrainDemoRaw as SceneDocument;
 export const GOLDEN_DEMO_SCENE: SceneDocument = goldenDemoRaw as SceneDocument;
@@ -13,6 +15,12 @@ export const DEMO_PRESETS: Array<{
   subtitle: string;
   scene: SceneDocument;
 }> = [
+  {
+    id: BREAD_MAN_SCENE.id,
+    label: 'Người Đàn Ông Mua Hết Bánh Mì',
+    subtitle: 'Kịch Bản 3 · 12 Beats · Split-Screen · 60s',
+    scene: BREAD_MAN_SCENE,
+  },
   {
     id: HYBRID_POC_SCENE.id,
     label: 'Chén Trà Về Nhà (Hybrid POC)',

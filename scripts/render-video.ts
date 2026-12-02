@@ -66,6 +66,84 @@ function renderFrameRgbaSafe(
 ): { pixels: Buffer; width: number; height: number; isBlended: boolean; singleSvg?: string } {
   const cam = resolveCamera(scene, timeSec, renderMode, true);
   const tr = cam.transition;
+
+  // Handle cinematic horizontal Split-Screen in RGBA space (100% Resvg-safe + cached across static split frames)
+  if (cam.splitScreen) {
+    const sp = cam.splitScreen;
+    const activeCap = scene.narrationCaptions?.find((c) => timeSec >= c.start && timeSec <= c.end);
+    const splitKey = `split:${sp.topTime}:${sp.bottomTime}:${sp.topOffsetY ?? -480}:${sp.bottomOffsetY ?? 380}:${activeCap?.id ?? 'none'}:${renderWidth}:${renderMode}`;
+    if (prevCache.key === splitKey && prevCache.pixels.length > 0) {
+      const H = Math.round((renderWidth * scene.height) / scene.width);
+      return { pixels: Buffer.from(prevCache.pixels), width: renderWidth, height: H, isBlended: true };
+    }
+
+    const scaleY = renderWidth / scene.width;
+    const topSrcOffset = Math.round((-(sp.topOffsetY ?? -480)) * scaleY);
+    const botSrcOffset = Math.round((-(sp.bottomOffsetY ?? 380)) * scaleY);
+
+    const noCaptionScene: SceneDocument = { ...scene, narrationCaptions: undefined };
+    const topSvg = composeSceneFrame(noCaptionScene, sp.topTime, { renderMode, enableTransitions: false }).svg;
+    const botSvg = composeSceneFrame(noCaptionScene, sp.bottomTime, { renderMode, enableTransitions: false }).svg;
+    const topR = rasterizeSingleSvgRgba(topSvg, renderWidth);
+    const botR = rasterizeSingleSvgRgba(botSvg, renderWidth);
+    const W = topR.width;
+    const H = topR.height;
+    const halfH = Math.floor(H / 2);
+    const rowBytes = W * 4;
+    const out = Buffer.allocUnsafe(W * H * 4);
+
+    // Copy centered top panel slice into rows 0..halfH-4
+    for (let y = 0; y < halfH - 4; y++) {
+      const sy = Math.max(0, Math.min(H - 1, y + topSrcOffset));
+      out.set(topR.pixels.subarray(sy * rowBytes, (sy + 1) * rowBytes), y * rowBytes);
+    }
+    // Crisp dark+gold cinematic split divider bar
+    for (let y = halfH - 4; y < halfH + 4; y++) {
+      const isGold = y === halfH || y === halfH - 1;
+      for (let x = 0; x < W; x++) {
+        const idx = y * rowBytes + x * 4;
+        out[idx] = isGold ? 225 : 11;
+        out[idx + 1] = isGold ? 186 : 12;
+        out[idx + 2] = isGold ? 116 : 18;
+        out[idx + 3] = 255;
+      }
+    }
+    // Copy centered bottom panel slice into rows halfH+4..H-1
+    for (let y = halfH + 4; y < H; y++) {
+      const sy = Math.max(0, Math.min(H - 1, y + botSrcOffset));
+      out.set(botR.pixels.subarray(sy * rowBytes, (sy + 1) * rowBytes), y * rowBytes);
+    }
+
+    // Composite active narration caption cleanly over the bottom panel if present
+    if (activeCap) {
+      const overlayScene: SceneDocument = {
+        ...scene,
+        characters: [],
+        props: [],
+        speechBubbles: [],
+      };
+      const capFull = composeSceneFrame(overlayScene, timeSec, { renderMode, enableTransitions: false }).svg;
+      const capMatch = capFull.match(/<g id="narration_caption"[\s\S]*?<\/g>/);
+      if (capMatch) {
+        const capOnlySvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${scene.width} ${scene.height}" width="${scene.width}" height="${scene.height}">${capMatch[0]}</svg>`;
+        const capPx = rasterizeSingleSvgRgba(capOnlySvg, renderWidth).pixels;
+        for (let i = 0; i < out.length; i += 4) {
+          const a = capPx[i + 3] / 255;
+          if (a > 0.01) {
+            const inv = 1 - a;
+            out[i] = Math.round(out[i] * inv + capPx[i] * a);
+            out[i + 1] = Math.round(out[i + 1] * inv + capPx[i + 1] * a);
+            out[i + 2] = Math.round(out[i + 2] * inv + capPx[i + 2] * a);
+          }
+        }
+      }
+    }
+
+    prevCache.key = splitKey;
+    prevCache.pixels = new Uint8Array(out);
+    return { pixels: out, width: W, height: H, isBlended: true };
+  }
+
   const needsPixelTransition =
     Boolean(tr?.active) &&
     renderMode === 'hybrid_svg' &&
@@ -168,6 +246,23 @@ async function writeRgbaToPng(rgba: Buffer, width: number, height: number, outPn
 export function getSceneKeyframeTimestamps(
   scene: SceneDocument
 ): Array<{ id: string; time: number; label: string }> {
+  if (scene.id === 'bread_man_story') {
+    return [
+      { id: 'kf_01', time: 2.9, label: '00–06s · Tiệm Bánh 8:00 PM · Đặt Tiền Lấy Bánh' },
+      { id: 'kf_02', time: 9.7, label: '06–11s · Montage Đêm Mưa · Đạp Xe Chở Bánh' },
+      { id: 'kf_03', time: 12.5, label: '11–14s · Chủ Tiệm Bí Mật Bám Theo Trong Hẻm' },
+      { id: 'kf_04', time: 16.8, label: '14–19s · Chia Bánh Trước Khu Nhà Tập Thể Cũ' },
+      { id: 'kf_05', time: 22.0, label: '19–24s · Từ Chối Bánh Miễn Phí · Trả Đủ Tiền' },
+      { id: 'kf_06', time: 25.6, label: '24–27s · 8:00 PM · Tiệm Vắng Lặng Không Thấy Ông' },
+      { id: 'kf_07', time: 30.8, label: '27–33s · Ba Ngày Sau · Cô Bé Trao Phong Bì Thư' },
+      { id: 'kf_08', time: 36.6, label: '33–40s · Flashback · Mẹ Chủ Tiệm Cứu Đói Đứa Trẻ' },
+      { id: 'kf_09', time: 42.6, label: '40–45s · Flashback · Tiệm Vắng & Hóa Đơn Chưa Trả' },
+      { id: 'kf_10', time: 46.5, label: '45–50s · Split Screen · Cứu Tiệm & Giúp Người Nghèo' },
+      { id: 'kf_11', time: 52.0, label: '50–54s · Phòng Bệnh · Nhìn Chiếc Xe Đạp Qua Cửa Sổ' },
+      { id: 'kf_12', time: 58.3, label: '57–60s · 8:00 PM · Chuyến Xe Bánh Mì Tiếp Tục' },
+    ];
+  }
+
   if (scene.id === 'hybrid_poc_chen_tra') {
     return [
       { id: 'kf_01', time: 0.9, label: 'Shot 1 · Hybrid SVG Cottage, Backpack, Helmet & Folded Letter' },
@@ -220,14 +315,15 @@ export function getSceneKeyframeTimestamps(
   return frames;
 }
 
-async function buildContactSheet(qaDir: string): Promise<void> {
+async function buildContactSheet(qaDir: string, count = 8): Promise<void> {
+  const tileSpec = count > 8 ? 'scale=320:568,tile=4x3:margin=10:padding=8:color=0x0D0F14' : 'scale=360:640,tile=4x2:margin=10:padding=8:color=0x0D0F14';
   await new Promise<void>((resolve) => {
     const tileProc = spawn('ffmpeg', [
       '-y',
       '-i',
       path.join(qaDir, 'kf_%02d.png'),
       '-vf',
-      'scale=360:640,tile=4x2:margin=10:padding=8:color=0x0D0F14',
+      tileSpec,
       path.join(qaDir, 'contact_sheet.png'),
     ]);
     tileProc.on('close', () => resolve());
@@ -282,7 +378,7 @@ export async function renderSceneToMp4AndKeyframes(opts: RenderPipelineOptions):
     JSON.stringify({ sceneId: scene.id, title: scene.title, renderMode, keyframes: keyframeManifest }, null, 2)
   );
 
-  await buildContactSheet(qaDir);
+  await buildContactSheet(qaDir, keyframeManifest.length);
 
   if (keyframesOnly) {
     return {
@@ -294,7 +390,9 @@ export async function renderSceneToMp4AndKeyframes(opts: RenderPipelineOptions):
   }
 
   // 2. Render full deterministic MP4 by streaming raw RGBA buffers directly into ffmpeg
+  // Write to a sibling .tmp.mp4 and atomically rename on clean exit so interrupted renders never leave a corrupt MP4
   const totalFrames = Math.round(scene.duration * scene.fps);
+  const tmpMp4Path = `${outputMp4Path}.tmp.mp4`;
 
   await new Promise<void>((resolve, reject) => {
     const ffmpeg = spawn('ffmpeg', [
@@ -314,12 +412,12 @@ export async function renderSceneToMp4AndKeyframes(opts: RenderPipelineOptions):
       '-pix_fmt',
       'yuv420p',
       '-preset',
-      'medium',
+      'fast',
       '-crf',
       '18',
       '-movflags',
       '+faststart',
-      outputMp4Path,
+      tmpMp4Path,
     ]);
 
     let stderrLog = '';
@@ -330,8 +428,12 @@ export async function renderSceneToMp4AndKeyframes(opts: RenderPipelineOptions):
     ffmpeg.on('error', reject);
     ffmpeg.on('close', (code) => {
       if (code === 0) {
+        fs.renameSync(tmpMp4Path, outputMp4Path);
         resolve();
       } else {
+        try {
+          if (fs.existsSync(tmpMp4Path)) fs.unlinkSync(tmpMp4Path);
+        } catch {}
         reject(new Error(`ffmpeg exited with code ${code}:\n${stderrLog.slice(-600)}`));
       }
     });

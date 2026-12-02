@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1120" data-pivot="580,1080">
+  <defs>
+    <linearGradient id="tenWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#584E43" />
+      <stop offset="60%" stop-color="#6F6354" />
+      <stop offset="100%" stop-color="#4A4137" />
+    </linearGradient>
+    <radialGradient id="porchBulbHalo" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.6" />
+      <stop offset="48%" stop-color="#E5A24C" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#E5A24C" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Old Weathered Concrete Tenement Facade (Khu Nhà Tập Thể Cũ) -->
+  <rect x="40" y="130" width="1080" height="990" fill="url(#tenWall)" stroke="#1B1815" stroke-width="6" />
+  <!-- Roof concrete parapet overhang -->
+  <rect x="20" y="106" width="1120" height="34" rx="4" fill="#3B352F" stroke="#1B1815" stroke-width="5" />
+
+  <!-- Subtle rain stains & concrete aging patches -->
+  <rect x="118" y="140" width="38" height="260" fill="#3C352E" opacity="0.24" />
+  <rect x="890" y="140" width="52" height="310" fill="#3C352E" opacity="0.22" />
+  <ellipse cx="480" cy="610" rx="180" ry="60" fill="#3D352C" opacity="0.16" />
+
+  <!-- Second-Floor Balcony Slab & Rusty Iron Railings -->
+  <rect x="40" y="544" width="1080" height="24" fill="#463E36" stroke="#1B1815" stroke-width="4.5" />
+  <g transform="translate(80 434)">
+    <!-- Iron handrail -->
+    <rect x="0" y="0" width="1000" height="9" fill="#2A2420" />
+    <rect x="0" y="96" width="1000" height="8" fill="#2A2420" />
+    <!-- Vertical iron balusters -->
+    <rect x="20" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="120" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="220" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="320" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="420" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="520" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="620" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="720" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="820" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="920" y="4" width="7" height="96" fill="#2A2420" />
+    <rect x="980" y="4" width="7" height="96" fill="#2A2420" />
+  </g>
+
+  <!-- Upper Lit Apartment Windows (warm domestic glow in night) -->
+  <g transform="translate(150 236)">
+    <rect x="0" y="0" width="176" height="190" rx="4" fill="#F0B962" stroke="#1D1713" stroke-width="6" />
+    <rect x="0" y="0" width="176" height="190" fill="#B67630" opacity="0.24" />
+    <rect x="84" y="0" width="8" height="190" fill="#2B211A" />
+    <rect x="0" y="92" width="176" height="8" fill="#2B211A" />
+  </g>
+  <g transform="translate(492 236)">
+    <rect x="0" y="0" width="176" height="190" rx="4" fill="#262934" stroke="#1D1713" stroke-width="6" />
+    <rect x="84" y="0" width="8" height="190" fill="#1A1817" />
+    <rect x="0" y="92" width="176" height="8" fill="#1A1817" />
+  </g>
+  <g transform="translate(834 236)">
+    <rect x="0" y="0" width="176" height="190" rx="4" fill="#E6AD55" stroke="#1D1713" stroke-width="6" />
+    <rect x="84" y="0" width="8" height="190" fill="#2B211A" />
+    <rect x="0" y="92" width="176" height="8" fill="#2B211A" />
+  </g>
+
+  <!-- Clothesline silhouette across upper balcony -->
+  <path d="M 180 398 Q 580 436, 980 394" fill="none" stroke="#1B1815" stroke-width="3.2" />
+  <path d="M 326 414 L 386 418 L 382 478 L 322 474 Z" fill="#4E5B6B" stroke="#1B1815" stroke-width="3" />
+  <path d="M 412 420 L 456 422 L 452 468 L 408 466 Z" fill="#9E7C64" stroke="#1B1815" stroke-width="3" />
+  <path d="M 692 418 L 748 415 L 752 476 L 696 480 Z" fill="#6F7A68" stroke="#1B1815" stroke-width="3" />
+
+  <!-- Ground-Floor Recessed Stairwell Doorway & Warm Hanging Porch Bulb -->
+  <g transform="translate(454 686)">
+    <rect x="0" y="0" width="252" height="394" rx="6" fill="#231D18" stroke="#16120F" stroke-width="7" />
+    <!-- Open weathered wooden door leaf -->
+    <rect x="14" y="14" width="94" height="376" fill="#4F3727" stroke="#16120F" stroke-width="4" />
+    <rect x="28" y="34" width="66" height="130" fill="#402C1E" stroke="#16120F" stroke-width="2.5" />
+    <rect x="28" y="190" width="66" height="150" fill="#402C1E" stroke="#16120F" stroke-width="2.5" />
+    <!-- Warm interior doorway light spill -->
+    <rect x="112" y="14" width="126" height="376" fill="#99693A" opacity="0.28" />
+  </g>
+
+  <!-- Ground-floor shuttered side windows -->
+  <g transform="translate(132 720)">
+    <rect x="0" y="0" width="186" height="168" rx="4" fill="#3D3125" stroke="#18130F" stroke-width="5.5" />
+    <rect x="18" y="18" width="150" height="132" fill="#D59A49" opacity="0.72" />
+    <rect x="90" y="0" width="7" height="168" fill="#18130F" />
+    <rect x="0" y="80" width="186" height="7" fill="#18130F" />
+  </g>
+  <g transform="translate(840 720)">
+    <rect x="0" y="0" width="186" height="168" rx="4" fill="#3D3125" stroke="#18130F" stroke-width="5.5" />
+    <rect x="18" y="18" width="150" height="132" fill="#2A2622" />
+    <rect x="90" y="0" width="7" height="168" fill="#18130F" />
+    <rect x="0" y="80" width="186" height="7" fill="#18130F" />
+  </g>
+
+  <!-- Warm Hanging Porch Lightbulb over Tenement Entrance -->
+  <g transform="translate(580 612)">
+    <rect x="-2.5" y="-44" width="5" height="44" fill="#181411" />
+    <path d="M -22 4 Q 0 -18, 22 4 Z" fill="#3C352E" stroke="#14110E" stroke-width="3" />
+    <circle cx="0" cy="12" r="10" fill="#FFF3C4" />
+    <circle cx="0" cy="36" r="245" fill="url(#porchBulbHalo)" />
+  </g>
+</svg>

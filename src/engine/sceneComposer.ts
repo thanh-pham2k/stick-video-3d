@@ -16,6 +16,7 @@ import {
   renderEnvironmentFloorAndStool,
   renderEnvironmentForeground,
   renderEnvironmentMid,
+  renderHospitalBlanketForeground,
   renderPropSvg,
 } from './environmentFactory';
 import { computePreIKOverrides, resolvePropsPostIK } from './interactionEngine';
@@ -133,6 +134,77 @@ function namespaceTransitionLayer(markup: string, prefix: string): string {
     out = out.replace(new RegExp(`((?:xlink:)?href=)(["'])#${esc}\\2`, 'g'), `$1$2#${nextId}$2`);
   }
   return out;
+}
+
+/** Word-wrap Vietnamese voice-over narration caption into 1-3 balanced lines for crisp 9:16 Shorts readability */
+function wrapCaptionLines(text: string, maxCharsPerLine = 40): string[] {
+  const words = text.trim().split(/\s+/);
+  const lines: string[] = [];
+  let current = '';
+  for (const w of words) {
+    if (!current) {
+      current = w;
+    } else if ((current + ' ' + w).length <= maxCharsPerLine) {
+      current += ' ' + w;
+    } else {
+      lines.push(current);
+      current = w;
+    }
+  }
+  if (current) lines.push(current);
+
+  // Prevent awkward single-word orphan lines (e.g., "ổ." or "nhân.") by pulling one word down
+  if (lines.length >= 2) {
+    const last = lines[lines.length - 1];
+    const prevWords = lines[lines.length - 2].split(' ');
+    if (last.length <= 10 && prevWords.length >= 3) {
+      const moved = prevWords.pop()!;
+      lines[lines.length - 2] = prevWords.join(' ');
+      lines[lines.length - 1] = `${moved} ${last}`;
+    }
+  }
+  return lines;
+}
+
+function renderNarrationCaptionOverlay(
+  scene: SceneDocument,
+  timeSec: number,
+  width: number,
+  height: number
+): string {
+  const captions = scene.narrationCaptions;
+  if (!captions || captions.length === 0) return '';
+  const active = captions.find((c) => timeSec >= c.start && timeSec <= c.end);
+  if (!active) return '';
+
+  const dur = Math.max(0.1, active.end - active.start);
+  const prog = (timeSec - active.start) / dur;
+  const fadeIn = smoothstep(0, Math.min(0.12, 0.25 / dur), prog);
+  const fadeOut = 1 - smoothstep(1 - Math.min(0.12, 0.25 / dur), 1, prog);
+  const opacity = clamp(fadeIn * fadeOut, 0, 1);
+
+  const lines = wrapCaptionLines(active.text, 40);
+  const lineH = 44;
+  const padY = 24;
+  const boxH = lines.length * lineH + padY * 2;
+  const boxW = Math.min(width - 92, 960);
+  const boxX = (width - boxW) / 2;
+  const boxY = height - 245 - boxH / 2;
+
+  const textNodes = lines
+    .map(
+      (line, idx) =>
+        `<text x="${f(width / 2)}" y="${f(boxY + padY + 32 + idx * lineH)}" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Noto Sans, sans-serif" font-weight="700" font-size="31" fill="#FAF6ED">${line}</text>`
+    )
+    .join('');
+
+  return `
+    <g id="narration_caption" opacity="${f(opacity)}">
+      <rect x="${f(boxX)}" y="${f(boxY)}" width="${f(boxW)}" height="${f(boxH)}" rx="22"
+            fill="#0B0D14" opacity="0.76" stroke="#E5C07B" stroke-width="2" stroke-opacity="0.38" />
+      ${textNodes}
+    </g>
+  `;
 }
 
 export interface ComposedFrameResult {
@@ -321,11 +393,14 @@ function buildSingleFrameLayers(
         )
         .join('')}
 
-      <!-- Foreground Interactive Props (zDepth > 1.0, e.g., held cups/letters in foreground hands) -->
+      <!-- Foreground Interactive Props (zDepth > 1.0, e.g., held cups/letters/bread in foreground hands) -->
       ${resolvedProps
         .filter((p) => p.zDepth > 1.0)
         .map((p) => renderPropSvg(p, timeSec, lighting.rimLightColor, renderMode, assetCounter))
         .join('')}
+
+      <!-- Hospital Bed Foreground Blanket (tucks naturally over resting patient's lower torso) -->
+      ${renderHospitalBlanketForeground(envId)}
 
       <!-- Comic/Storytelling Speech Bubbles -->
       ${speechBubblesSvg}
@@ -388,11 +463,35 @@ export function composeSceneFrame(
   const renderMode: RenderMode = options.renderMode ?? 'hybrid_svg';
 
   const current = buildSingleFrameLayers(scene, timeSec, options, renderMode, true);
-  const tr = current.telemetry.camera.transition;
+  const cam = current.telemetry.camera;
+  const tr = cam.transition;
 
   let compositeBody = current.bodyMarkup;
 
-  if (tr && tr.active && renderMode === 'hybrid_svg') {
+  // Optional Cinematic Horizontal Split-Screen (Browser SVG & Remotion Player; headless Resvg handles split-screen in RGBA space when enableTransitions=false)
+  if (cam.splitScreen && (options.enableTransitions ?? true)) {
+    const sp = cam.splitScreen;
+    const topLayer = buildSingleFrameLayers(scene, sp.topTime, options, renderMode, false);
+    const botLayer = buildSingleFrameLayers(scene, sp.bottomTime, options, renderMode, false);
+    const topSafe = namespaceTransitionLayer(topLayer.bodyMarkup, 'sp_top_');
+    const botSafe = namespaceTransitionLayer(botLayer.bodyMarkup, 'sp_bot_');
+    const topDy = sp.topOffsetY ?? -500;
+    const botDy = sp.bottomOffsetY ?? 460;
+    compositeBody = `
+      <defs>
+        <clipPath id="split_clip_top"><rect x="0" y="0" width="${width}" height="${Math.floor(height / 2) - 5}" /></clipPath>
+        <clipPath id="split_clip_bot"><rect x="0" y="${Math.floor(height / 2) + 5}" width="${width}" height="${Math.ceil(height / 2) - 5}" /></clipPath>
+      </defs>
+      <g clip-path="url(#split_clip_top)">
+        <g transform="translate(0, ${f(topDy)})">${topSafe}</g>
+      </g>
+      <g clip-path="url(#split_clip_bot)">
+        <g transform="translate(0, ${f(botDy)})">${botSafe}</g>
+      </g>
+      <rect x="0" y="${Math.floor(height / 2) - 6}" width="${width}" height="12" fill="#0B0C10" />
+      <rect x="0" y="${Math.floor(height / 2) - 1}" width="${width}" height="2" fill="#E6C27D" opacity="0.55" />
+    `;
+  } else if (tr && tr.active && renderMode === 'hybrid_svg') {
     const t = smoothstep(0, 1, clamp(tr.progress, 0, 1));
     if (tr.type === 'crossfade') {
       const prev = buildSingleFrameLayers(scene, tr.prevShotEndTime, options, renderMode, false);
@@ -402,7 +501,6 @@ export function composeSceneFrame(
         <g id="shot_incoming" opacity="${f(t)}">${current.bodyMarkup}</g>
       `;
     } else if (tr.type === 'dip_warm') {
-      // Warm nostalgic sepia-amber flash dip across shot change
       const veilAlpha = Math.sin((1 - t) * Math.PI * 0.5) * 0.62;
       if (t < 0.45) {
         const prev = buildSingleFrameLayers(scene, tr.prevShotEndTime, options, renderMode, false);
@@ -422,8 +520,16 @@ export function composeSceneFrame(
     }
   }
 
+  const narrationSvg = renderNarrationCaptionOverlay(scene, timeSec, width, height);
+  const fadeBlackSvg =
+    cam.fadeToBlackAlpha && cam.fadeToBlackAlpha > 0.005
+      ? `<rect x="0" y="0" width="${width}" height="${height}" fill="#050608" opacity="${f(cam.fadeToBlackAlpha)}" />`
+      : '';
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" shape-rendering="geometricPrecision">
   ${compositeBody}
+  ${narrationSvg}
+  ${fadeBlackSvg}
   <!-- Optional Rule-of-Thirds & Shorts Safe-Zone QA Overlay -->
   ${options.showGrid ? renderQAOverlays(current.poses, width, height, { showGrid: true }) : ''}
 </svg>`;

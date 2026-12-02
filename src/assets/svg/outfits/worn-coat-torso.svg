@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" data-pivot="90,206">
+  <defs>
+    <radialGradient id="coatGrad" cx="35%" cy="30%" r="74%">
+      <stop offset="0%" stop-color="#6A6156" />
+      <stop offset="68%" stop-color="#574F45" />
+      <stop offset="100%" stop-color="#3C362F" />
+    </radialGradient>
+    <linearGradient id="scarfGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B7A62" />
+      <stop offset="100%" stop-color="#615341" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded worn overcoat silhouette matching bean torso proportions -->
+  <path d="M 21 52 C 18 12, 162 12, 159 52 C 169 118, 163 196, 126 206 Q 90 215, 54 206 C 17 196, 11 118, 21 52 Z"
+        fill="url(#coatGrad)" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Subtle worn fabric shading & elbow/hem creases -->
+  <path d="M 33 66 C 28 108, 30 156, 48 188" fill="none" stroke="#857B6E" stroke-width="5.5" stroke-linecap="round" opacity="0.28" />
+  <path d="M 145 78 C 149 124, 146 168, 128 192" fill="none" stroke="#26221D" stroke-width="6" stroke-linecap="round" opacity="0.34" />
+
+  <!-- Cast shadow from head -->
+  <ellipse cx="90" cy="30" rx="54" ry="16" fill="#0B0908" opacity="0.3" />
+
+  <!-- Warm frayed scarf tucked inside coat collar -->
+  <path d="M 62 34 Q 90 54, 118 34 L 108 68 Q 90 76, 72 68 Z"
+        fill="url(#scarfGrad)" stroke="#111116" stroke-width="3.6" stroke-linejoin="round" />
+
+  <!-- Heavy folded overcoat lapels -->
+  <path d="M 58 34 L 46 66 L 68 74 L 90 92 L 112 74 L 134 66 L 122 34 L 90 86 Z"
+        fill="#4A433B" stroke="#111116" stroke-width="4.2" stroke-linejoin="round" />
+
+  <!-- Center coat overlap seam & dark horn buttons -->
+  <rect x="88.5" y="90" width="3.2" height="114" fill="#111116" opacity="0.65" />
+  <circle cx="77" cy="112" r="4.8" fill="#1E1B18" stroke="#111116" stroke-width="1.5" />
+  <circle cx="77" cy="144" r="4.8" fill="#1E1B18" stroke="#111116" stroke-width="1.5" />
+  <circle cx="77" cy="176" r="4.8" fill="#1E1B18" stroke="#111116" stroke-width="1.5" />
+
+  <!-- Deep side coat pockets with worn flaps -->
+  <path d="M 34 134 L 66 134 L 64 166 Q 50 172, 36 166 Z"
+        fill="#4A423A" stroke="#111116" stroke-width="3.2" stroke-linejoin="round" />
+  <path d="M 114 134 L 146 134 L 144 166 Q 130 172, 116 166 Z"
+        fill="#4A423A" stroke="#111116" stroke-width="3.2" stroke-linejoin="round" />
+  <!-- Subtle shoulder patch showing years of wear -->
+  <path d="M 124 94 L 144 92 L 145 112 L 125 114 Z" fill="#6D6357" stroke="#2D2822" stroke-width="2" opacity="0.68" />
+</svg>

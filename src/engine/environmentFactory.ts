@@ -125,10 +125,105 @@ export const ENVIRONMENT_CATALOG: Array<{
       neonColor: '#F5A65B',
     },
   },
+  {
+    id: 'bakery_shop_night',
+    label: 'Night Corner Bakery',
+    description: 'Warm tungsten neighborhood bakery with wooden bread shelves, 8:00 wall clock, storefront night window, and display counter',
+    palette: {
+      skyTop: '#161B2B',
+      skyMid: '#242C40',
+      skyBottom: '#3B3028',
+      cityFar: '#1B2030',
+      cityNear: '#2E2118',
+      wallTop: '#4A3221',
+      wallBottom: '#3A2517',
+      woodDark: '#2A1A10',
+      woodMid: '#52341F',
+      woodTop: '#7D5132',
+      woodHighlight: '#C7925B',
+      floorBase: '#473023',
+      floorTileAlt: '#3C271C',
+      lampGlow: '#FFE1A3',
+      neonColor: '#F5C478',
+    },
+  },
+  {
+    id: 'alley_night_street',
+    label: 'Night Alley & Streetlamps',
+    description: 'Atmospheric nocturnal neighborhood lane with glowing warm streetlamps, townhouse silhouettes, utility wires, and wet asphalt reflections',
+    palette: {
+      skyTop: '#0B1224',
+      skyMid: '#18243E',
+      skyBottom: '#2B3A57',
+      cityFar: '#131C30',
+      cityNear: '#1F273B',
+      wallTop: '#242A38',
+      wallBottom: '#1C202B',
+      woodDark: '#1A1C24',
+      woodMid: '#2C3140',
+      woodTop: '#3E4659',
+      woodHighlight: '#7282A1',
+      floorBase: '#272C38',
+      floorTileAlt: '#1E232E',
+      lampGlow: '#FFD88A',
+      neonColor: '#F2B463',
+    },
+  },
+  {
+    id: 'old_tenement_courtyard',
+    label: 'Old Tenement Courtyard',
+    description: 'Weathered concrete residential block with iron balconies, hanging laundry, warm porch lightbulb, and cracked evening courtyard',
+    palette: {
+      skyTop: '#151B2E',
+      skyMid: '#283148',
+      skyBottom: '#4E433B',
+      cityFar: '#262936',
+      cityNear: '#3B3630',
+      wallTop: '#5E5346',
+      wallBottom: '#483F35',
+      woodDark: '#261D17',
+      woodMid: '#4A382C',
+      woodTop: '#6A513F',
+      woodHighlight: '#A68366',
+      floorBase: '#4C4640',
+      floorTileAlt: '#3F3A35',
+      lampGlow: '#FFE19E',
+      neonColor: '#E8A85B',
+    },
+  },
+  {
+    id: 'hospital_room_window',
+    label: 'Hospital Room & Twilight Window',
+    description: 'Quiet clinical blue-grey room with IV drip stand, bedside table, hospital bed, and twilight window framing the parked bicycle outside',
+    palette: {
+      skyTop: '#1E2C45',
+      skyMid: '#485370',
+      skyBottom: '#A67A62',
+      cityFar: '#20293B',
+      cityNear: '#2E3B4A',
+      wallTop: '#8DA3AE',
+      wallBottom: '#657C88',
+      woodDark: '#2A363D',
+      woodMid: '#4B5E69',
+      woodTop: '#79909C',
+      woodHighlight: '#C4D6E0',
+      floorBase: '#51626C',
+      floorTileAlt: '#46555E',
+      lampGlow: '#FFE7B5',
+      neonColor: '#9AC6DE',
+    },
+  },
 ];
 
 export function isVietnamEnvironment(envId: EnvironmentId): boolean {
-  return envId === 'vietnam_village_path' || envId === 'vietnam_old_house';
+  return (
+    envId === 'vietnam_village_path' ||
+    envId === 'vietnam_old_house' ||
+    envId === 'bakery_shop_night' ||
+    envId === 'alley_night_street' ||
+    envId === 'old_tenement_courtyard' ||
+    envId === 'hospital_room_window'
+  );
 }
 
 function getPalette(envId: EnvironmentId): EnvironmentPalette {
@@ -558,6 +653,307 @@ function renderVietnamOldHouseFloor(
 }
 
 /* ============================================================================
+ * BREAD MAN STORYTELLING ENVIRONMENTS (Bakery, Night Alley, Tenement, Hospital)
+ * ============================================================================ */
+
+function renderBakeryFar(): string {
+  return `
+    <g id="env_bakery_far">
+      <rect x="-320" y="-260" width="1720" height="1640" fill="#2A1C12" />
+    </g>
+  `;
+}
+
+function renderBakeryMid(renderMode: RenderMode = 'hybrid_svg', assetCounter?: { count: number }): string {
+  const ext = renderMode === 'hybrid_svg' ? getSvgAsset('bakery_interior_mid') : undefined;
+  if (ext) {
+    if (assetCounter) assetCounter.count++;
+    return `
+      <g id="env_bakery_mid">
+        <rect x="-320" y="-260" width="1720" height="1560" fill="#3E2A1D" />
+        ${mountSvgAsset(ext, {
+          socketPos: { x: 540, y: 1272 },
+          instanceKey: 'bakery_interior_mid',
+          scaleX: 1.0,
+          scaleY: 1.0,
+        })}
+      </g>
+    `;
+  }
+  return `
+    <g id="env_bakery_mid">
+      <rect x="-320" y="-260" width="1720" height="1560" fill="#4A3221" />
+      <rect x="420" y="340" width="600" height="420" rx="8" fill="#3A2516" stroke="#180F09" stroke-width="6" />
+      <circle cx="940" cy="240" r="68" fill="#F5EBD6" stroke="#24160C" stroke-width="8" />
+    </g>
+  `;
+}
+
+function renderBakeryFloor(): string {
+  const topY = 1272;
+  const botY = 2080;
+  const vpX = 540;
+  const vpY = 820;
+  const grout: string[] = [];
+  for (let i = -7; i <= 7; i++) {
+    const bottomX = vpX + i * 185;
+    const t = (topY - vpY) / (botY - vpY);
+    const topX = vpX + (bottomX - vpX) * t;
+    grout.push(
+      `<polygon points="${f(topX - 1.3)},${f(topY)} ${f(topX + 1.3)},${f(topY)} ${f(bottomX + 1.6)},${f(botY)} ${f(bottomX - 1.6)},${f(botY)}" fill="#291910" opacity="0.52" />`
+    );
+  }
+  for (const ry of [1320, 1380, 1452, 1538, 1640, 1765, 1920]) {
+    grout.push(`<rect x="-320" y="${f(ry - 1.5)}" width="1720" height="3" fill="#291910" opacity="0.48" />`);
+  }
+  return `
+    <g id="env_bakery_floor">
+      <rect x="-320" y="${topY}" width="1720" height="${botY - topY}" fill="#62422E" />
+      <ellipse cx="540" cy="1510" rx="520" ry="200" fill="#A67245" opacity="0.28" />
+      ${grout.join('')}
+      <rect x="-320" y="${f(topY - 3)}" width="1720" height="6" fill="#21130A" />
+    </g>
+  `;
+}
+
+function renderBakeryCounter(): string {
+  return `
+    <g id="env_bakery_counter">
+      <ellipse cx="540" cy="1552" rx="154" ry="20" fill="#140B06" opacity="0.48" />
+      <!-- Warm wooden shop counter body -->
+      <rect x="406" y="1364" width="268" height="182" rx="6" fill="#5A3822" stroke="#180F0A" stroke-width="5" />
+      <rect x="424" y="1384" width="232" height="142" rx="4" fill="#4B2E1B" stroke="#180F0A" stroke-width="3.2" />
+      <!-- Glass bread display vitrine top -->
+      <polygon points="410,1322 670,1322 684,1366 396,1366" fill="#8A5A37" stroke="#180F0A" stroke-width="4.5" stroke-linejoin="round" />
+      <!-- Warm bakery countertop sheen -->
+      <ellipse cx="540" cy="1344" rx="112" ry="12" fill="#F2C88B" opacity="0.24" />
+      <!-- Small wooden bread tray with 2 golden loaves on counter -->
+      <ellipse cx="502" cy="1338" rx="34" ry="13" fill="#DF983E" stroke="#180F0A" stroke-width="3" />
+      <ellipse cx="576" cy="1338" rx="34" ry="13" fill="#E8A64A" stroke="#180F0A" stroke-width="3" />
+    </g>
+  `;
+}
+
+function renderAlleyNightFar(grade?: ColorGradeId): string {
+  const isWarm = grade === 'golden_hour' || grade === 'warm_nostalgia';
+  const topCol = isWarm ? '#23203A' : '#0B1224';
+  const midCol = isWarm ? '#56414C' : '#18243E';
+  const botCol = isWarm ? '#A67252' : '#2D3C58';
+  return `
+    <g id="env_alley_far">
+      <defs>
+        <linearGradient id="alleySkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${topCol}" />
+          <stop offset="56%" stop-color="${midCol}" />
+          <stop offset="100%" stop-color="${botCol}" />
+        </linearGradient>
+      </defs>
+      <rect x="-320" y="-260" width="1720" height="1560" fill="url(#alleySkyGrad)" />
+      <!-- Soft crescent moon / evening glow -->
+      <circle cx="860" cy="240" r="95" fill="${isWarm ? '#FFD999' : '#B9D4F5'}" opacity="0.14" />
+      <circle cx="860" cy="240" r="34" fill="${isWarm ? '#FFF2CC' : '#EBF4FF'}" opacity="0.86" />
+      <!-- Far dark neighborhood rooftops -->
+      <rect x="-260" y="640" width="260" height="660" fill="#131B2E" />
+      <rect x="20" y="540" width="230" height="760" fill="#172036" />
+      <rect x="270" y="610" width="240" height="690" fill="#131B2E" />
+      <rect x="530" y="510" width="260" height="790" fill="#182238" />
+      <rect x="810" y="590" width="280" height="710" fill="#131B2E" />
+      <rect x="1110" y="550" width="240" height="750" fill="#172036" />
+    </g>
+  `;
+}
+
+function renderAlleyNightMid(timeSec: number, grade?: ColorGradeId): string {
+  const isWarm = grade === 'golden_hour' || grade === 'warm_nostalgia';
+  const flicker = 0.94 + Math.sin(timeSec * 3.1) * 0.04;
+  return `
+    <g id="env_alley_mid">
+      <defs>
+        <radialGradient id="streetLampCone" cx="50%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#FFE7A8" stop-opacity="${f(0.55 * flicker)}" />
+          <stop offset="50%" stop-color="#F2AC52" stop-opacity="${f(0.2 * flicker)}" />
+          <stop offset="100%" stop-color="#F2AC52" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Neighborhood Townhouses along Night Lane -->
+      <rect x="-120" y="540" width="350" height="740" fill="#23293A" stroke="#111520" stroke-width="5" />
+      <rect x="240" y="470" width="320" height="810" fill="#2B3042" stroke="#111520" stroke-width="5" />
+      <rect x="570" y="560" width="300" height="720" fill="#242938" stroke="#111520" stroke-width="5" />
+      <rect x="880" y="490" width="340" height="790" fill="#292F40" stroke="#111520" stroke-width="5" />
+
+      <!-- Glowing Warm Neighborhood Windows & Bakery Awning on Left -->
+      <rect x="292" y="565" width="76" height="96" rx="4" fill="#F0BA65" opacity="0.82" stroke="#141824" stroke-width="4" />
+      <rect x="412" y="565" width="76" height="96" rx="4" fill="#1E2230" stroke="#141824" stroke-width="4" />
+      <rect x="640" y="650" width="84" height="102" rx="4" fill="#E5AE58" opacity="0.72" stroke="#141824" stroke-width="4" />
+      <rect x="942" y="595" width="82" height="98" rx="4" fill="#F0BA65" opacity="0.78" stroke="#141824" stroke-width="4" />
+
+      <!-- Overhead Vietnamese Street Utility Wires -->
+      <path d="M -140 500 Q 540 560, 1220 492" fill="none" stroke="#11141E" stroke-width="3.2" />
+      <path d="M -140 524 Q 540 594, 1220 522" fill="none" stroke="#11141E" stroke-width="2.6" opacity="0.82" />
+
+      <!-- Vintage Curved Streetlamp Left & Right -->
+      <g transform="translate(185 450)">
+        <rect x="-7" y="0" width="14" height="835" fill="#1A1F2B" />
+        <path d="M 0 12 Q 56 -12, 84 18" fill="none" stroke="#1A1F2B" stroke-width="9" stroke-linecap="round" />
+        <ellipse cx="86" cy="24" rx="20" ry="8" fill="#FFF3C8" />
+        <circle cx="86" cy="70" r="240" fill="url(#streetLampCone)" />
+        <polygon points="56,28 116,28 240,840 -68,840" fill="#FFE199" opacity="${isWarm ? '0.13' : '0.09'}" />
+      </g>
+
+      <g transform="translate(885 430)">
+        <rect x="-7" y="0" width="14" height="855" fill="#1A1F2B" />
+        <path d="M 0 12 Q -56 -12, -84 18" fill="none" stroke="#1A1F2B" stroke-width="9" stroke-linecap="round" />
+        <ellipse cx="-86" cy="24" rx="20" ry="8" fill="#FFF3C8" />
+        <circle cx="-86" cy="70" r="250" fill="url(#streetLampCone)" />
+        <polygon points="-116,28 -56,28 68,860 -240,860" fill="#FFE199" opacity="${isWarm ? '0.14' : '0.09'}" />
+      </g>
+    </g>
+  `;
+}
+
+function renderAlleyNightFloor(grade?: ColorGradeId): string {
+  const isWarm = grade === 'golden_hour' || grade === 'warm_nostalgia';
+  return `
+    <g id="env_alley_floor">
+      <!-- Sidewalk curb -->
+      <rect x="-320" y="1240" width="1720" height="58" fill="#3B4150" />
+      <rect x="-320" y="1294" width="1720" height="12" fill="#202530" />
+      <!-- Wet Asphalt Night Street -->
+      <rect x="-320" y="1306" width="1720" height="780" fill="${isWarm ? '#34333C' : '#252A36'}" />
+      <!-- Golden streetlamp reflections shimmering on wet asphalt -->
+      <ellipse cx="270" cy="1530" rx="230" ry="48" fill="#F2B863" opacity="${isWarm ? '0.26' : '0.19'}" />
+      <ellipse cx="790" cy="1540" rx="250" ry="54" fill="#F2B863" opacity="${isWarm ? '0.28' : '0.21'}" />
+      <ellipse cx="520" cy="1685" rx="190" ry="26" fill="#A6C8F0" opacity="0.11" />
+      <!-- Dashed faded street center markings -->
+      <rect x="40" y="1596" width="130" height="10" rx="4" fill="#9FA7B8" opacity="0.22" />
+      <rect x="330" y="1596" width="130" height="10" rx="4" fill="#9FA7B8" opacity="0.22" />
+      <rect x="620" y="1596" width="130" height="10" rx="4" fill="#9FA7B8" opacity="0.22" />
+      <rect x="910" y="1596" width="130" height="10" rx="4" fill="#9FA7B8" opacity="0.22" />
+    </g>
+  `;
+}
+
+function renderTenementFar(grade?: ColorGradeId): string {
+  const isFlashback = grade === 'warm_nostalgia';
+  return `
+    <g id="env_tenement_far">
+      <rect x="-320" y="-260" width="1720" height="1560" fill="${isFlashback ? '#47372B' : '#161D2E'}" />
+      <circle cx="240" cy="190" r="140" fill="${isFlashback ? '#F5C47B' : '#8BA9D1'}" opacity="0.14" />
+    </g>
+  `;
+}
+
+function renderTenementMid(renderMode: RenderMode = 'hybrid_svg', assetCounter?: { count: number }): string {
+  const ext = renderMode === 'hybrid_svg' ? getSvgAsset('tenement_facade_mid') : undefined;
+  if (ext) {
+    if (assetCounter) assetCounter.count++;
+    return `
+      <g id="env_tenement_mid">
+        ${mountSvgAsset(ext, {
+          socketPos: { x: 540, y: 1272 },
+          instanceKey: 'tenement_facade_mid',
+          scaleX: 1.0,
+          scaleY: 1.0,
+        })}
+      </g>
+    `;
+  }
+  return `
+    <g id="env_tenement_mid">
+      <rect x="20" y="150" width="1040" height="1140" fill="#5D5347" stroke="#181410" stroke-width="6" />
+      <rect x="440" y="720" width="220" height="550" fill="#261F19" stroke="#16120E" stroke-width="6" />
+    </g>
+  `;
+}
+
+function renderTenementFloor(): string {
+  return `
+    <g id="env_tenement_floor">
+      <rect x="-320" y="1272" width="1720" height="820" fill="#4B443D" />
+      <rect x="-320" y="1270" width="1720" height="6" fill="#231E1A" />
+      <!-- Warm porch bulb pool illuminating the courtyard center -->
+      <ellipse cx="540" cy="1510" rx="440" ry="165" fill="#F2B963" opacity="0.22" />
+      <!-- Weathered concrete courtyard expansion joints -->
+      <rect x="-320" y="1430" width="1720" height="3" fill="#2E2924" opacity="0.45" />
+      <rect x="-320" y="1620" width="1720" height="3" fill="#2E2924" opacity="0.42" />
+      <polygon points="340,1272 343,1272 230,2080 226,2080" fill="#2E2924" opacity="0.42" />
+      <polygon points="740,1272 743,1272 860,2080 856,2080" fill="#2E2924" opacity="0.42" />
+    </g>
+  `;
+}
+
+function renderHospitalFar(): string {
+  return `
+    <g id="env_hospital_far">
+      <rect x="-320" y="-260" width="1720" height="1560" fill="#6F8692" />
+    </g>
+  `;
+}
+
+function renderHospitalMid(renderMode: RenderMode = 'hybrid_svg', assetCounter?: { count: number }): string {
+  const ext = renderMode === 'hybrid_svg' ? getSvgAsset('hospital_room_mid') : undefined;
+  if (ext) {
+    if (assetCounter) assetCounter.count++;
+    return `
+      <g id="env_hospital_mid">
+        <rect x="-320" y="-260" width="1720" height="1560" fill="#768D99" />
+        ${mountSvgAsset(ext, {
+          socketPos: { x: 540, y: 1272 },
+          instanceKey: 'hospital_room_mid',
+          scaleX: 1.0,
+          scaleY: 1.0,
+        })}
+      </g>
+    `;
+  }
+  return `
+    <g id="env_hospital_mid">
+      <rect x="-320" y="-260" width="1720" height="1560" fill="#7D94A0" />
+      <rect x="480" y="240" width="520" height="420" fill="#293854" stroke="#223038" stroke-width="10" />
+    </g>
+  `;
+}
+
+function renderHospitalFloorAndBed(): string {
+  return `
+    <g id="env_hospital_floor">
+      <rect x="-320" y="1272" width="1720" height="820" fill="#52646E" />
+      <rect x="-320" y="1270" width="1720" height="6" fill="#2E3B42" />
+      <!-- Hospital Bed Frame & Pillow (behind resting patient) -->
+      <ellipse cx="470" cy="1610" rx="340" ry="30" fill="#1B252B" opacity="0.45" />
+      <!-- Metal headboard -->
+      <rect x="148" y="1140" width="22" height="460" rx="6" fill="#B5C7D0" stroke="#1E282E" stroke-width="4.5" />
+      <rect x="170" y="1180" width="76" height="16" rx="4" fill="#9BB0BB" stroke="#1E282E" stroke-width="3.5" />
+      <!-- Soft plump white hospital pillow propped at headboard -->
+      <path d="M 176 1165 Q 258 1130, 326 1198 Q 348 1266, 294 1336 L 176 1336 Z"
+            fill="#F5F8FA" stroke="#1E282E" stroke-width="4.5" stroke-linejoin="round" />
+      <!-- Mattress base -->
+      <rect x="168" y="1332" width="600" height="128" rx="14" fill="#DCE7ED" stroke="#1E282E" stroke-width="5" />
+      <!-- Bed steel frame & footboard -->
+      <rect x="156" y="1442" width="626" height="32" rx="6" fill="#95ABB7" stroke="#1E282E" stroke-width="4.5" />
+      <rect x="758" y="1296" width="22" height="304" rx="6" fill="#B5C7D0" stroke="#1E282E" stroke-width="4.5" />
+    </g>
+  `;
+}
+
+export function renderHospitalBlanketForeground(envId: EnvironmentId): string {
+  if (envId !== 'hospital_room_window') return '';
+  return `
+    <g id="env_hospital_blanket_fg">
+      <!-- Crisp folded white-teal hospital blanket tucked warmly over patient's lower torso -->
+      <path d="M 192 1324 Q 440 1280, 756 1332 L 756 1446 L 176 1446 L 176 1352 Z"
+            fill="#E7F1F6" stroke="#1E282E" stroke-width="4.8" stroke-linejoin="round" />
+      <!-- Folded lapel cuff on blanket -->
+      <path d="M 194 1326 Q 315 1358, 468 1328" fill="none" stroke="#9EB9C7" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 480 1324 Q 610 1344, 742 1334" fill="none" stroke="#B6CDD9" stroke-width="3.5" stroke-linecap="round" />
+      <!-- Bed safety side rail -->
+      <rect x="292" y="1394" width="380" height="12" rx="5" fill="#C4D4DC" stroke="#1E282E" stroke-width="3.5" />
+    </g>
+  `;
+}
+
+/* ============================================================================
  * PUBLIC MULTI-DEPTH LAYER DISPATCHERS
  * ============================================================================ */
 
@@ -567,6 +963,10 @@ function renderVietnamOldHouseFloor(
 export function renderEnvironmentFar(envId: EnvironmentId, timeSec: number, grade?: ColorGradeId): string {
   if (envId === 'vietnam_village_path') return renderVietnamVillageFar(timeSec, grade);
   if (envId === 'vietnam_old_house') return renderVietnamOldHouseFar();
+  if (envId === 'bakery_shop_night') return renderBakeryFar();
+  if (envId === 'alley_night_street') return renderAlleyNightFar(grade);
+  if (envId === 'old_tenement_courtyard') return renderTenementFar(grade);
+  if (envId === 'hospital_room_window') return renderHospitalFar();
 
   const p = getPalette(envId);
   const rand = seededRandom(4207);
@@ -635,6 +1035,10 @@ export function renderEnvironmentMid(
 ): string {
   if (envId === 'vietnam_village_path') return renderVietnamVillageMid(timeSec, grade, renderMode, assetCounter);
   if (envId === 'vietnam_old_house') return renderVietnamOldHouseMid(renderMode, assetCounter);
+  if (envId === 'bakery_shop_night') return renderBakeryMid(renderMode, assetCounter);
+  if (envId === 'alley_night_street') return renderAlleyNightMid(timeSec, grade);
+  if (envId === 'old_tenement_courtyard') return renderTenementMid(renderMode, assetCounter);
+  if (envId === 'hospital_room_window') return renderHospitalMid(renderMode, assetCounter);
 
   const p = getPalette(envId);
   const rand = seededRandom(8891);
@@ -738,6 +1142,10 @@ export function renderEnvironmentFloorAndStool(
 ): string {
   if (envId === 'vietnam_village_path') return renderVietnamVillageFloor(grade);
   if (envId === 'vietnam_old_house') return renderVietnamOldHouseFloor(renderMode, assetCounter);
+  if (envId === 'bakery_shop_night') return renderBakeryFloor();
+  if (envId === 'alley_night_street') return renderAlleyNightFloor(grade);
+  if (envId === 'old_tenement_courtyard') return renderTenementFloor();
+  if (envId === 'hospital_room_window') return renderHospitalFloorAndBed();
 
   const p = getPalette(envId);
 
@@ -786,6 +1194,7 @@ export function renderEnvironmentFloorAndStool(
  * Café Bistro Oak Counter (only rendered in Café/Loft scenes)
  */
 export function renderCounterForeground(envId: EnvironmentId): string {
+  if (envId === 'bakery_shop_night') return renderBakeryCounter();
   if (isVietnamEnvironment(envId)) return '';
 
   const p = getPalette(envId);
@@ -858,15 +1267,18 @@ export function renderPropSvg(
     return `<g>${steamPaths.join('')}</g>`;
   };
 
-  // Hybrid SVG External Prop Mount (enamel_tea_cup, folded_letter, or custom user SVG)
+  // Hybrid SVG External Prop Mount (all registered props + custom user SVGs)
   if (renderMode === 'hybrid_svg') {
-    const extId =
-      prop.svgAssetId ??
-      (prop.type === 'enamel_tea_cup'
-        ? 'enamel_tea_cup'
-        : prop.type === 'folded_letter'
-        ? 'folded_letter'
-        : undefined);
+    const builtInPropMap: Partial<Record<ResolvedPropState['type'], string>> = {
+      enamel_tea_cup: 'enamel_tea_cup',
+      folded_letter: 'folded_letter',
+      bread_bag: 'bread_bag',
+      bread_loaf: 'bread_loaf',
+      cash_bills: 'cash_bills',
+      vintage_bicycle: 'vintage_bicycle',
+      unpaid_bills: 'unpaid_bills',
+    };
+    const extId = prop.svgAssetId ?? builtInPropMap[prop.type];
     const ext = extId ? getSvgAsset(extId) : undefined;
     if (ext) {
       if (assetCounter) assetCounter.count++;
@@ -968,6 +1380,10 @@ export function renderEnvironmentForeground(envId: EnvironmentId, timeSec: numbe
         </g>
       </g>
     `;
+  }
+
+  if (envId === 'bakery_shop_night' || envId === 'hospital_room_window' || envId === 'old_tenement_courtyard' || envId === 'alley_night_street') {
+    return '';
   }
 
   return `

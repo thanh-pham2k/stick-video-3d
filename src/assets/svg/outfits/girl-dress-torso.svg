@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" data-pivot="90,206">
+  <defs>
+    <radialGradient id="dressGrad" cx="38%" cy="32%" r="74%">
+      <stop offset="0%" stop-color="#D98A6C" />
+      <stop offset="70%" stop-color="#C27053" />
+      <stop offset="100%" stop-color="#965039" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft A-line cotton dress bean silhouette -->
+  <path d="M 28 52 C 25 14, 155 14, 152 52 C 166 116, 170 192, 136 206 Q 90 216, 44 206 C 10 192, 14 116, 28 52 Z"
+        fill="url(#dressGrad)" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Cast shadow from head -->
+  <ellipse cx="90" cy="30" rx="50" ry="15" fill="#0B0908" opacity="0.22" />
+
+  <!-- Cream Peter Pan rounded collar -->
+  <path d="M 56 36 Q 74 62, 90 52 Q 106 62, 124 36 Q 90 26, 56 36 Z"
+        fill="#F4E8D4" stroke="#111116" stroke-width="3.6" stroke-linejoin="round" />
+
+  <!-- Simple dress waist gather & subtle hem trim -->
+  <path d="M 32 126 Q 90 136, 148 126" fill="none" stroke="#85422C" stroke-width="3.4" stroke-linecap="round" opacity="0.65" />
+  <path d="M 36 186 Q 90 196, 144 186" fill="none" stroke="#F4E8D4" stroke-width="4" stroke-linecap="round" opacity="0.58" />
+
+  <!-- Small wooden buttons -->
+  <circle cx="90" cy="72" r="4" fill="#F4E8D4" stroke="#111116" stroke-width="2" />
+  <circle cx="90" cy="96" r="4" fill="#F4E8D4" stroke="#111116" stroke-width="2" />
+</svg>

@@ -59,7 +59,12 @@ export type MotionClipId =
   | 'shoulder_drape_laugh'
   | 'head_lean_reunion'
   | 'stand_reunion_son'
-  | 'walk_home_step';
+  | 'walk_home_step'
+  | 'bicycle_ride'
+  | 'reach_offer'
+  | 'head_shake_refuse'
+  | 'child_run_joy'
+  | 'hospital_rest';
 
 export type SkinId =
   | 'ochre_trench'
@@ -69,7 +74,12 @@ export type SkinId =
   | 'soldier_olive'
   | 'son_slate_shirt'
   | 'mother_brown_baba'
-  | 'comrade_olive';
+  | 'comrade_olive'
+  | 'worn_coat'
+  | 'baker_apron'
+  | 'girl_dress'
+  | 'ragged_boy'
+  | 'hospital_gown';
 
 export type HairStyleId =
   | 'espresso_bob'
@@ -78,13 +88,18 @@ export type HairStyleId =
   | 'wavy_part'
   | 'combed_side_part'
   | 'spiky_bangs'
-  | 'mother_headscarf';
+  | 'mother_headscarf'
+  | 'girl_pigtails';
 
 export type EnvironmentId =
   | 'midnight_cafe_counter'
   | 'golden_hour_studio'
   | 'vietnam_village_path'
-  | 'vietnam_old_house';
+  | 'vietnam_old_house'
+  | 'bakery_shop_night'
+  | 'alley_night_street'
+  | 'old_tenement_courtyard'
+  | 'hospital_room_window';
 
 export type ColorGradeId = 'warm_noir' | 'golden_hour' | 'cool_rain' | 'warm_nostalgia' | 'daylight_crisp';
 
@@ -92,7 +107,17 @@ export type RenderMode = 'hybrid_svg' | 'procedural_legacy';
 
 export type VisemeId = 'rest' | 'closed' | 'ah' | 'oh' | 'ee' | 'fv';
 
-export type PropTypeId = 'steaming_mug' | 'folded_note' | 'enamel_tea_cup' | 'folded_letter' | 'custom_svg';
+export type PropTypeId =
+  | 'steaming_mug'
+  | 'folded_note'
+  | 'enamel_tea_cup'
+  | 'folded_letter'
+  | 'bread_bag'
+  | 'bread_loaf'
+  | 'cash_bills'
+  | 'vintage_bicycle'
+  | 'unpaid_bills'
+  | 'custom_svg';
 
 export type HandPose = 'relaxed' | 'open' | 'cup_grip' | 'push_flat' | 'wave' | 'fist';
 
@@ -164,6 +189,25 @@ export interface SpeechBubbleSegment {
   tailSide?: 'left' | 'center' | 'right';
 }
 
+export interface NarrationCaption {
+  id: string;
+  start: number;
+  end: number;
+  text: string;
+}
+
+export interface SplitScreenConfig {
+  /** Timestamp in the scene to render in the top panel */
+  topTime: number;
+  /** Timestamp in the scene to render in the bottom panel */
+  bottomTime: number;
+  /** Vertical focal offset for top/bottom panels (default centers hero plane) */
+  topOffsetY?: number;
+  bottomOffsetY?: number;
+  topLabel?: string;
+  bottomLabel?: string;
+}
+
 export type PropKeyframeMode = 'world' | 'held_right' | 'held_left' | 'slide';
 
 export interface PropTrackSegment {
@@ -218,6 +262,10 @@ export interface CameraShot {
   environment?: EnvironmentId;
   grade?: ColorGradeId;
   rainIntensity?: number;
+  /** Optional cinematic horizontal split-screen montage config */
+  splitScreen?: SplitScreenConfig;
+  /** Optional smooth fade-to-black duration at end of shot (seconds) */
+  fadeToBlack?: number;
 }
 
 export interface LightingConfig {
@@ -247,6 +295,7 @@ export interface SceneDocument {
   characters: CharacterInstance[];
   props: PropInstance[];
   speechBubbles?: SpeechBubbleSegment[];
+  narrationCaptions?: NarrationCaption[];
   cameraShots: CameraShot[];
 }
 
@@ -354,6 +403,9 @@ export interface ResolvedCameraState {
   environment?: EnvironmentId;
   grade?: ColorGradeId;
   rainIntensity?: number;
+  splitScreen?: SplitScreenConfig;
+  /** 0..1 fade-to-black overlay alpha at end of shot */
+  fadeToBlackAlpha?: number;
 }
 
 export interface RenderOptions {

@@ -20,13 +20,13 @@ import type {
   SceneDocument,
   SkinId,
 } from './engine/types';
-import { DEMO_PRESETS, HYBRID_POC_SCENE } from './scenes/goldenDemo';
+import { BREAD_MAN_SCENE, DEMO_PRESETS } from './scenes/goldenDemo';
 
 type WorkspaceTab = 'stage' | 'library' | 'json' | 'qa';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('stage');
-  const [scene, setScene] = useState<SceneDocument>(HYBRID_POC_SCENE);
+  const [scene, setScene] = useState<SceneDocument>(BREAD_MAN_SCENE);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [playbackRate, setPlaybackRate] = useState<number>(1);

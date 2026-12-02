@@ -94,6 +94,11 @@ export const MOTION_CLIP_CATALOG: Array<{
   { id: 'reach_pickup_hold', label: 'Reach & Hold Cup', category: 'Interaction', description: 'Reaching to pick up mug and holding near chest' },
   { id: 'toast_cheers', label: 'Grateful Toast', category: 'Expression', description: 'Raising warm cup in a quiet appreciative toast' },
   { id: 'wave_subtle', label: 'Subtle Wave', category: 'Expression', description: 'Friendly relaxed hand wave & laugh bounce' },
+  { id: 'bicycle_ride', label: 'Bicycle Pedal Ride', category: 'Locomotion', description: 'Seated forward lean with hands gripping handlebars and circular IK pedaling legs' },
+  { id: 'reach_offer', label: 'Reach & Offer Prop', category: 'Interaction', description: 'Warm forward gesture extending right hand to offer bread, cash, or a letter' },
+  { id: 'head_shake_refuse', label: 'Gentle Refuse Shake', category: 'Expression', description: 'Kind, firm head shake while pressing payment into another hand' },
+  { id: 'child_run_joy', label: 'Child Joyful Run', category: 'Locomotion', description: 'Energetic bouncy run cycle with raised arms for greeting children' },
+  { id: 'hospital_rest', label: 'Hospital Bed Rest', category: 'Idle', description: 'Quiet propped resting posture gazing peacefully toward window' },
 ];
 
 export function evaluateMotionClip(
@@ -263,6 +268,119 @@ export function evaluateMotionClip(
         coatSway: 0,
         handFrontLocal: { x: -18, y: 112 + breath * 1.2 },
         handBackLocal: { x: 12, y: 112 + breath * 1.2 },
+        footFrontLocal: { x: 30, y: 0 },
+        footBackLocal: { x: -30, y: 0 },
+        handFrontPose: 'relaxed',
+        handBackPose: 'relaxed',
+      };
+    }
+
+    case 'bicycle_ride': {
+      // Rhythmic circular pedaling legs + forward lean gripping vintage handlebars squarely from saddle
+      const crank = localTime * 7.2;
+      const sinC = Math.sin(crank);
+      const cosC = Math.cos(crank);
+      const bump = Math.sin(localTime * 11.5) * 1.6;
+      return {
+        hipOffsetY: 26 + bump,
+        torsoLean: 18 + Math.sin(crank) * 1.3,
+        headTilt: -6 + Math.cos(crank) * 1.1,
+        headTurn: 0.06,
+        headNodOffsetY: bump * 0.35,
+        shoulderShrug: 1,
+        hairSway: -6,
+        coatSway: -7,
+        handFrontLocal: { x: 56, y: 98 + bump * 0.5 },
+        handBackLocal: { x: 46, y: 95 + bump * 0.5 },
+        footFrontLocal: { x: 44 + cosC * 24, y: -42 + sinC * 20 },
+        footBackLocal: { x: 44 - cosC * 24, y: -42 - sinC * 20 },
+        handFrontPose: 'cup_grip',
+        handBackPose: 'cup_grip',
+      };
+    }
+
+    case 'reach_offer': {
+      // Extending front arm warmly to place money, pass bread, or hand over an envelope
+      const reach = applyEasing(Math.min(1, progress * 1.8), 'easeOutCubic');
+      return {
+        hipOffsetY: breath * 1.2,
+        torsoLean: lerp(1.5, 6.5, reach) + slowWave * 0.5,
+        headTilt: lerp(0, 3.5, reach) + slowWave * 1.0,
+        headTurn: 0.12,
+        headNodOffsetY: breath * 0.5,
+        shoulderShrug: 0,
+        hairSway: 0,
+        coatSway: 0,
+        handFrontLocal: { x: lerp(16, 78, reach), y: lerp(108, 66, reach) + breath * 1.4 },
+        handBackLocal: { x: -12, y: 112 + breath * 1.2 },
+        footFrontLocal: { x: 32, y: 0 },
+        footBackLocal: { x: -28, y: 0 },
+        handFrontPose: 'open',
+        handBackPose: 'relaxed',
+      };
+    }
+
+    case 'head_shake_refuse': {
+      // Gentle, firm head shake declining free bread while offering cash
+      const shakeEnv = Math.sin(Math.min(1, progress * 1.4) * Math.PI);
+      const shake = Math.sin(localTime * 8.4) * shakeEnv;
+      const extend = applyEasing(Math.min(1, progress * 1.6), 'easeOutCubic');
+      return {
+        hipOffsetY: breath * 1.1,
+        torsoLean: lerp(0, 4.2, extend),
+        headTilt: shake * 7.5,
+        headTurn: shake * 0.55,
+        headNodOffsetY: breath * 0.4,
+        shoulderShrug: 0,
+        hairSway: -shake * 2,
+        coatSway: 0,
+        handFrontLocal: { x: lerp(14, 72, extend), y: lerp(108, 72, extend) },
+        handBackLocal: { x: -12, y: 112 },
+        footFrontLocal: { x: 30, y: 0 },
+        footBackLocal: { x: -30, y: 0 },
+        handFrontPose: 'open',
+        handBackPose: 'relaxed',
+      };
+    }
+
+    case 'child_run_joy': {
+      // Energetic bouncy run cycle for children rushing out for bread / letter
+      const stride = localTime * 9.2;
+      const sinS = Math.sin(stride);
+      const cosS = Math.cos(stride);
+      const bob = Math.abs(cosS) * -14;
+      return {
+        hipOffsetY: bob,
+        torsoLean: 8 + sinS * 2.4,
+        headTilt: -3 + sinS * 3.0,
+        headTurn: 0.08,
+        headNodOffsetY: bob * 0.3,
+        shoulderShrug: 1.5,
+        hairSway: -5,
+        coatSway: -4,
+        handFrontLocal: { x: 26 + sinS * 38, y: 74 - Math.max(0, sinS) * 28 },
+        handBackLocal: { x: -18 - sinS * 34, y: 82 - Math.max(0, -sinS) * 22 },
+        footFrontLocal: { x: sinS * 58, y: -Math.max(0, cosS) * 32 },
+        footBackLocal: { x: -sinS * 58, y: -Math.max(0, -cosS) * 32 },
+        handFrontPose: 'open',
+        handBackPose: 'open',
+      };
+    }
+
+    case 'hospital_rest': {
+      // Weak, quiet propped resting posture tucked into hospital pillow & blanket gazing out window
+      const slowBreath = Math.sin(localTime * 1.25);
+      return {
+        hipOffsetY: 16 + slowBreath * 1.6,
+        torsoLean: -20,
+        headTilt: -6 + slowBreath * 1.2,
+        headTurn: 0.34,
+        headNodOffsetY: slowBreath * 1.0,
+        shoulderShrug: -2,
+        hairSway: 0,
+        coatSway: 0,
+        handFrontLocal: { x: 58, y: 98 + slowBreath * 1.2 },
+        handBackLocal: { x: 26, y: 106 + slowBreath * 1.2 },
         footFrontLocal: { x: 30, y: 0 },
         footBackLocal: { x: -30, y: 0 },
         handFrontPose: 'relaxed',

@@ -120,6 +120,15 @@ export function resolveCamera(
   const driftY = smoothNoise1D(timeSec * 0.48, 43) * 4.5 * handheld;
   const driftRoll = smoothNoise1D(timeSec * 0.35, 89) * 0.22 * handheld;
 
+  // Optional smooth fade-to-black at end of shot (e.g., emotional finale fade out)
+  let fadeToBlackAlpha = 0;
+  if (active.fadeToBlack && active.fadeToBlack > 0) {
+    const remaining = active.end - timeSec;
+    if (remaining <= active.fadeToBlack) {
+      fadeToBlackAlpha = clamp(1 - remaining / active.fadeToBlack, 0, 1);
+    }
+  }
+
   return {
     shotId: active.id,
     shotLabel: active.label,
@@ -134,6 +143,8 @@ export function resolveCamera(
     environment: active.environment,
     grade: active.grade,
     rainIntensity: active.rainIntensity,
+    splitScreen: active.splitScreen,
+    fadeToBlackAlpha,
   };
 }
 

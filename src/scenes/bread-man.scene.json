@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bread_man_story",
+  "title": "Người Đàn Ông Mua Hết Bánh Mì",
+  "subtitle": "Kịch Bản 3 · 60s Vertical Storytelling · Hybrid SVG + Remotion Spring & Split-Screen",
+  "duration": 60.0,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "environment": "bakery_shop_night",
+  "lighting": {
+    "grade": "warm_noir",
+    "keyLightPos": { "x": 680, "y": 240 },
+    "keyLightColor": "#FFE1A0",
+    "keyLightIntensity": 1.0,
+    "rimLightColor": "#FFD58A",
+    "rimLightIntensity": 0.82,
+    "ambientColor": "#6384B8",
+    "rainIntensity": 0.0,
+    "dustMotes": 0.35,
+    "vignetteStrength": 0.52
+  },
+  "characters": [
+    {
+      "id": "man",
+      "name": "Người Đàn Ông",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "worn_coat",
+      "hairStyle": "combed_side_part",
+      "initialViewMode": "three_quarter",
+      "scale": 1.18,
+      "basePos": { "x": 295, "y": 1545 },
+      "initialFacing": 1,
+      "zDepth": 1.02,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 6.0,
+          "clip": "reach_offer",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 295, "y": 1545 },
+          "toPos": { "x": 310, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "worn_coat"
+        },
+        {
+          "start": 6.0,
+          "end": 8.5,
+          "clip": "bicycle_ride",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 200, "y": 1538 },
+          "toPos": { "x": 740, "y": 1538 },
+          "facing": 1,
+          "skinOverride": "worn_coat"
+        },
+        {
+          "start": 8.5,
+          "end": 11.0,
+          "clip": "bicycle_ride",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 195, "y": 1538 },
+          "toPos": { "x": 765, "y": 1538 },
+          "facing": 1,
+          "skinOverride": "worn_coat"
+        },
+        {
+          "start": 11.0,
+          "end": 14.0,
+          "clip": "bicycle_ride",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 605, "y": 1538 },
+          "toPos": { "x": 890, "y": 1538 },
+          "facing": 1,
+          "skinOverride": "worn_coat"
+        },
+        {
+          "start": 14.0,
+          "end": 19.0,
+          "clip": "reach_offer",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 395, "y": 1545 },
+          "toPos": { "x": 405, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "worn_coat"
+        },
+        {
+          "start": 19.0,
+          "end": 24.0,
+          "clip": "head_shake_refuse",
+          "viewMode": "front",
+          "fromPos": { "x": 370, "y": 1545 },
+          "toPos": { "x": 370, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "worn_coat",
+          "blendIn": 0.25
+        },
+        {
+          "start": 24.0,
+          "end": 40.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 40.0,
+          "end": 45.0,
+          "clip": "stand_pause_turn",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 295, "y": 1545 },
+          "toPos": { "x": 310, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "worn_coat",
+          "hidden": false
+        },
+        {
+          "start": 45.0,
+          "end": 48.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 48.0,
+          "end": 50.0,
+          "clip": "bicycle_ride",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 265, "y": 1538 },
+          "toPos": { "x": 720, "y": 1538 },
+          "facing": 1,
+          "skinOverride": "worn_coat",
+          "hidden": false
+        },
+        {
+          "start": 50.0,
+          "end": 54.0,
+          "clip": "hospital_rest",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 292, "y": 1642 },
+          "toPos": { "x": 292, "y": 1642 },
+          "facing": 1,
+          "skinOverride": "hospital_gown",
+          "hidden": false
+        },
+        {
+          "start": 54.0,
+          "end": 60.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        }
+      ],
+      "emotions": [
+        { "time": 0.0, "emotion": "calm_stoic", "intensity": 1.0, "lookAt": { "type": "character", "id": "baker" } },
+        { "time": 6.0, "emotion": "determined", "intensity": 0.9, "lookAt": { "type": "world", "x": 1000, "y": 1150 } },
+        { "time": 14.0, "emotion": "warm_smile", "intensity": 1.0, "lookAt": { "type": "character", "id": "girl" } },
+        { "time": 19.0, "emotion": "determined", "intensity": 0.95, "lookAt": { "type": "character", "id": "baker" } },
+        { "time": 21.5, "emotion": "warm_smile", "intensity": 0.9, "lookAt": { "type": "character", "id": "baker" } },
+        { "time": 40.0, "emotion": "touched", "intensity": 0.95, "lookAt": { "type": "prop", "id": "bills_overdue" } },
+        { "time": 48.0, "emotion": "happy_crescent", "intensity": 1.0, "lookAt": { "type": "world", "x": 960, "y": 1050 } },
+        { "time": 50.0, "emotion": "exhausted", "intensity": 0.85, "lookAt": { "type": "world", "x": 760, "y": 540 } },
+        { "time": 52.2, "emotion": "warm_smile", "intensity": 0.72, "lookAt": { "type": "world", "x": 760, "y": 540 } }
+      ]
+    },
+    {
+      "id": "baker",
+      "name": "Chủ Tiệm Bánh",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "baker_apron",
+      "hairStyle": "combed_side_part",
+      "initialViewMode": "three_quarter",
+      "scale": 1.16,
+      "basePos": { "x": 765, "y": 1545 },
+      "initialFacing": -1,
+      "zDepth": 1.01,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 6.0,
+          "clip": "reach_offer",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 765, "y": 1545 },
+          "toPos": { "x": 755, "y": 1545 },
+          "facing": -1
+        },
+        {
+          "start": 6.0,
+          "end": 11.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 11.0,
+          "end": 14.0,
+          "clip": "side_march_walk",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 155, "y": 1545 },
+          "toPos": { "x": 420, "y": 1545 },
+          "facing": 1,
+          "hidden": false
+        },
+        {
+          "start": 14.0,
+          "end": 19.0,
+          "clip": "stand_pause_turn",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 155, "y": 1545 },
+          "toPos": { "x": 175, "y": 1545 },
+          "facing": 1,
+          "hidden": false
+        },
+        {
+          "start": 19.0,
+          "end": 24.0,
+          "clip": "reach_offer",
+          "viewMode": "front",
+          "fromPos": { "x": 685, "y": 1545 },
+          "toPos": { "x": 670, "y": 1545 },
+          "facing": -1,
+          "hidden": false,
+          "blendIn": 0.2
+        },
+        {
+          "start": 24.0,
+          "end": 27.0,
+          "clip": "stand_calm_front",
+          "viewMode": "front",
+          "fromPos": { "x": 755, "y": 1545 },
+          "toPos": { "x": 755, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        },
+        {
+          "start": 27.0,
+          "end": 29.2,
+          "clip": "walk_home_step",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 210, "y": 1545 },
+          "toPos": { "x": 340, "y": 1545 },
+          "facing": 1,
+          "hidden": false
+        },
+        {
+          "start": 29.2,
+          "end": 33.0,
+          "clip": "reach_offer",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 340, "y": 1545 },
+          "toPos": { "x": 345, "y": 1545 },
+          "facing": 1,
+          "hidden": false,
+          "blendIn": 0.25
+        },
+        {
+          "start": 33.0,
+          "end": 54.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 54.0,
+          "end": 57.0,
+          "clip": "reach_offer",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 295, "y": 1545 },
+          "toPos": { "x": 345, "y": 1545 },
+          "facing": 1,
+          "hidden": false
+        },
+        {
+          "start": 57.0,
+          "end": 60.0,
+          "clip": "bicycle_ride",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 205, "y": 1538 },
+          "toPos": { "x": 515, "y": 1538 },
+          "facing": 1,
+          "hidden": false
+        }
+      ],
+      "emotions": [
+        { "time": 0.0, "emotion": "curious", "intensity": 0.9, "lookAt": { "type": "character", "id": "man" } },
+        { "time": 11.0, "emotion": "curious", "intensity": 1.0, "lookAt": { "type": "character", "id": "man" } },
+        { "time": 14.0, "emotion": "surprised", "intensity": 0.92, "lookAt": { "type": "character", "id": "man" } },
+        { "time": 16.5, "emotion": "touched", "intensity": 0.95, "lookAt": { "type": "character", "id": "girl" } },
+        { "time": 19.0, "emotion": "warm_smile", "intensity": 1.0, "lookAt": { "type": "character", "id": "man" } },
+        { "time": 21.8, "emotion": "surprised", "intensity": 0.85, "lookAt": { "type": "prop", "id": "cash_stack" } },
+        { "time": 24.0, "emotion": "dejected", "intensity": 0.95, "lookAt": { "type": "world", "x": 320, "y": 1150 } },
+        { "time": 27.0, "emotion": "curious", "intensity": 0.85, "lookAt": { "type": "character", "id": "girl" } },
+        { "time": 30.2, "emotion": "touched", "intensity": 0.95, "lookAt": { "type": "prop", "id": "letter_env" } },
+        { "time": 54.0, "emotion": "determined", "intensity": 1.0, "lookAt": { "type": "prop", "id": "bread_bike" } },
+        { "time": 57.0, "emotion": "warm_smile", "intensity": 1.0, "lookAt": { "type": "character", "id": "girl" } }
+      ]
+    },
+    {
+      "id": "girl",
+      "name": "Cô Bé Xóm Nghèo",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "girl_dress",
+      "hairStyle": "girl_pigtails",
+      "initialViewMode": "front",
+      "scale": 0.8,
+      "basePos": { "x": 630, "y": 1545 },
+      "initialFacing": -1,
+      "zDepth": 1.04,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 14.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 14.0,
+          "end": 19.0,
+          "clip": "reach_offer",
+          "viewMode": "front",
+          "fromPos": { "x": 635, "y": 1545 },
+          "toPos": { "x": 620, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        },
+        {
+          "start": 19.0,
+          "end": 27.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 27.0,
+          "end": 29.4,
+          "clip": "child_run_joy",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 920, "y": 1545 },
+          "toPos": { "x": 660, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        },
+        {
+          "start": 29.4,
+          "end": 33.0,
+          "clip": "reach_offer",
+          "viewMode": "front",
+          "fromPos": { "x": 660, "y": 1545 },
+          "toPos": { "x": 650, "y": 1545 },
+          "facing": -1,
+          "hidden": false,
+          "blendIn": 0.22
+        },
+        {
+          "start": 33.0,
+          "end": 57.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 57.0,
+          "end": 60.0,
+          "clip": "child_run_joy",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 910, "y": 1545 },
+          "toPos": { "x": 745, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        }
+      ],
+      "emotions": [
+        { "time": 14.0, "emotion": "happy_crescent", "intensity": 1.0, "lookAt": { "type": "character", "id": "man" } },
+        { "time": 27.0, "emotion": "curious", "intensity": 0.9, "lookAt": { "type": "character", "id": "baker" } },
+        { "time": 29.4, "emotion": "touched", "intensity": 0.95, "lookAt": { "type": "character", "id": "baker" } },
+        { "time": 57.0, "emotion": "happy_crescent", "intensity": 1.0, "lookAt": { "type": "character", "id": "baker" } }
+      ]
+    },
+    {
+      "id": "worker",
+      "name": "Công Nhân Nghèo",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "son_slate_shirt",
+      "hairStyle": "combed_side_part",
+      "initialViewMode": "front",
+      "scale": 1.12,
+      "basePos": { "x": 835, "y": 1545 },
+      "initialFacing": -1,
+      "zDepth": 0.96,
+      "motions": [
+        { "start": 0.0, "end": 14.0, "clip": "stand_calm_front", "hidden": true },
+        {
+          "start": 14.0,
+          "end": 19.0,
+          "clip": "stand_calm_front",
+          "viewMode": "front",
+          "fromPos": { "x": 835, "y": 1545 },
+          "toPos": { "x": 825, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        },
+        { "start": 19.0, "end": 60.0, "clip": "stand_calm_front", "hidden": true }
+      ],
+      "emotions": [
+        { "time": 14.0, "emotion": "warm_smile", "intensity": 0.95, "lookAt": { "type": "character", "id": "man" } }
+      ]
+    },
+    {
+      "id": "mother",
+      "name": "Mẹ Chủ Tiệm (Hồi Ức)",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "mother_brown_baba",
+      "hairStyle": "mother_headscarf",
+      "initialViewMode": "front",
+      "scale": 1.12,
+      "basePos": { "x": 670, "y": 1545 },
+      "initialFacing": -1,
+      "zDepth": 0.99,
+      "motions": [
+        { "start": 0.0, "end": 33.0, "clip": "stand_calm_front", "hidden": true },
+        {
+          "start": 33.0,
+          "end": 40.0,
+          "clip": "reach_offer",
+          "viewMode": "front",
+          "fromPos": { "x": 685, "y": 1545 },
+          "toPos": { "x": 650, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        },
+        {
+          "start": 40.0,
+          "end": 45.0,
+          "clip": "stand_calm_front",
+          "viewMode": "front",
+          "fromPos": { "x": 765, "y": 1545 },
+          "toPos": { "x": 765, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        },
+        { "start": 45.0, "end": 60.0, "clip": "stand_calm_front", "hidden": true }
+      ],
+      "emotions": [
+        { "time": 33.0, "emotion": "happy_crescent", "intensity": 1.0, "lookAt": { "type": "character", "id": "young_boy" } },
+        { "time": 40.0, "emotion": "exhausted", "intensity": 0.95, "lookAt": { "type": "prop", "id": "bills_overdue" } }
+      ]
+    },
+    {
+      "id": "young_boy",
+      "name": "Đứa Trẻ Lang Thang",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "ragged_boy",
+      "hairStyle": "spiky_bangs",
+      "initialViewMode": "front",
+      "scale": 0.82,
+      "basePos": { "x": 380, "y": 1545 },
+      "initialFacing": 1,
+      "zDepth": 1.03,
+      "motions": [
+        { "start": 0.0, "end": 33.0, "clip": "stand_calm_front", "hidden": true },
+        {
+          "start": 33.0,
+          "end": 40.0,
+          "clip": "reach_offer",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 370, "y": 1545 },
+          "toPos": { "x": 395, "y": 1545 },
+          "facing": 1,
+          "hidden": false
+        },
+        { "start": 40.0, "end": 57.0, "clip": "stand_calm_front", "hidden": true },
+        {
+          "start": 57.0,
+          "end": 60.0,
+          "clip": "child_run_joy",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 1060, "y": 1545 },
+          "toPos": { "x": 885, "y": 1545 },
+          "facing": -1,
+          "hidden": false
+        }
+      ],
+      "emotions": [
+        { "time": 33.0, "emotion": "dejected", "intensity": 0.95, "lookAt": { "type": "character", "id": "mother" } },
+        { "time": 36.2, "emotion": "touched", "intensity": 1.0, "lookAt": { "type": "prop", "id": "warm_loaf" } },
+        { "time": 57.0, "emotion": "cheerful", "intensity": 1.0, "lookAt": { "type": "character", "id": "baker" } }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "bread_bike",
+      "type": "vintage_bicycle",
+      "svgAssetId": "vintage_bicycle",
+      "zDepth": 0.98,
+      "scale": 1.54,
+      "tracks": [
+        { "start": 0.0, "end": 6.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 6.0,
+          "end": 8.5,
+          "mode": "slide",
+          "fromPos": { "x": 274, "y": 1580 },
+          "toPos": { "x": 814, "y": 1580 },
+          "easing": "linear"
+        },
+        {
+          "start": 8.5,
+          "end": 11.0,
+          "mode": "slide",
+          "fromPos": { "x": 269, "y": 1580 },
+          "toPos": { "x": 839, "y": 1580 },
+          "easing": "linear"
+        },
+        {
+          "start": 11.0,
+          "end": 14.0,
+          "mode": "slide",
+          "fromPos": { "x": 679, "y": 1580 },
+          "toPos": { "x": 964, "y": 1580 },
+          "easing": "linear"
+        },
+        {
+          "start": 14.0,
+          "end": 19.0,
+          "mode": "world",
+          "fromPos": { "x": 295, "y": 1572 }
+        },
+        { "start": 19.0, "end": 48.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 48.0,
+          "end": 50.0,
+          "mode": "slide",
+          "fromPos": { "x": 339, "y": 1580 },
+          "toPos": { "x": 794, "y": 1580 },
+          "easing": "linear"
+        },
+        { "start": 50.0, "end": 54.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 54.0,
+          "end": 57.0,
+          "mode": "world",
+          "fromPos": { "x": 665, "y": 1572 }
+        },
+        {
+          "start": 57.0,
+          "end": 60.0,
+          "mode": "slide",
+          "fromPos": { "x": 279, "y": 1580 },
+          "toPos": { "x": 589, "y": 1580 },
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "cash_stack",
+      "type": "cash_bills",
+      "svgAssetId": "cash_bills",
+      "zDepth": 1.07,
+      "scale": 0.9,
+      "tracks": [
+        {
+          "start": 0.0,
+          "end": 2.4,
+          "mode": "held_right",
+          "holderId": "man",
+          "handOffset": { "x": 16, "y": -6 },
+          "rotation": -8
+        },
+        {
+          "start": 2.4,
+          "end": 6.0,
+          "mode": "world",
+          "fromPos": { "x": 468, "y": 1334 },
+          "rotation": -4
+        },
+        { "start": 6.0, "end": 19.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 19.0,
+          "end": 24.0,
+          "mode": "held_right",
+          "holderId": "man",
+          "handOffset": { "x": 22, "y": -6 },
+          "rotation": 6
+        },
+        { "start": 24.0, "end": 60.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true }
+      ]
+    },
+    {
+      "id": "bread_bag_prop",
+      "type": "bread_bag",
+      "svgAssetId": "bread_bag",
+      "zDepth": 1.06,
+      "scale": 1.02,
+      "tracks": [
+        {
+          "start": 0.0,
+          "end": 3.4,
+          "mode": "held_right",
+          "holderId": "baker",
+          "handOffset": { "x": -22, "y": -10 },
+          "rotation": 4,
+          "steamIntensity": 0.55
+        },
+        {
+          "start": 3.4,
+          "end": 6.0,
+          "mode": "held_right",
+          "holderId": "man",
+          "handOffset": { "x": 24, "y": -10 },
+          "rotation": -4,
+          "steamIntensity": 0.5
+        },
+        { "start": 6.0, "end": 19.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 19.0,
+          "end": 24.0,
+          "mode": "held_right",
+          "holderId": "baker",
+          "handOffset": { "x": -24, "y": -12 },
+          "rotation": 5,
+          "steamIntensity": 0.45
+        },
+        { "start": 24.0, "end": 27.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 27.0,
+          "end": 33.0,
+          "mode": "held_left",
+          "holderId": "baker",
+          "handOffset": { "x": -20, "y": 6 },
+          "rotation": -4
+        },
+        { "start": 33.0, "end": 54.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 54.0,
+          "end": 57.0,
+          "mode": "held_right",
+          "holderId": "baker",
+          "handOffset": { "x": 26, "y": -10 },
+          "rotation": 6,
+          "steamIntensity": 0.65
+        },
+        { "start": 57.0, "end": 60.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true }
+      ]
+    },
+    {
+      "id": "warm_loaf",
+      "type": "bread_loaf",
+      "svgAssetId": "bread_loaf",
+      "zDepth": 1.07,
+      "scale": 0.96,
+      "tracks": [
+        { "start": 0.0, "end": 14.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 14.0,
+          "end": 16.5,
+          "mode": "held_right",
+          "holderId": "man",
+          "handOffset": { "x": 24, "y": -6 },
+          "rotation": -10,
+          "steamIntensity": 0.75
+        },
+        {
+          "start": 16.5,
+          "end": 19.0,
+          "mode": "held_right",
+          "holderId": "girl",
+          "handOffset": { "x": -18, "y": -6 },
+          "rotation": 8,
+          "steamIntensity": 0.75
+        },
+        { "start": 19.0, "end": 33.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 33.0,
+          "end": 36.4,
+          "mode": "held_right",
+          "holderId": "mother",
+          "handOffset": { "x": -24, "y": -6 },
+          "rotation": 8,
+          "steamIntensity": 0.85
+        },
+        {
+          "start": 36.4,
+          "end": 40.0,
+          "mode": "held_right",
+          "holderId": "young_boy",
+          "handOffset": { "x": 20, "y": -6 },
+          "rotation": -8,
+          "steamIntensity": 0.85
+        },
+        { "start": 40.0, "end": 60.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true }
+      ]
+    },
+    {
+      "id": "letter_env",
+      "type": "folded_letter",
+      "svgAssetId": "folded_letter",
+      "zDepth": 1.08,
+      "scale": 0.84,
+      "tracks": [
+        { "start": 0.0, "end": 27.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 27.0,
+          "end": 31.1,
+          "mode": "held_right",
+          "holderId": "girl",
+          "handOffset": { "x": -18, "y": -6 },
+          "rotation": -10
+        },
+        {
+          "start": 31.1,
+          "end": 33.0,
+          "mode": "held_right",
+          "holderId": "baker",
+          "handOffset": { "x": 16, "y": 10 },
+          "rotation": 8
+        },
+        { "start": 33.0, "end": 60.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true }
+      ]
+    },
+    {
+      "id": "bills_overdue",
+      "type": "unpaid_bills",
+      "svgAssetId": "unpaid_bills",
+      "zDepth": 1.05,
+      "scale": 1.05,
+      "tracks": [
+        { "start": 0.0, "end": 40.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true },
+        {
+          "start": 40.0,
+          "end": 45.0,
+          "mode": "world",
+          "fromPos": { "x": 540, "y": 1330 }
+        },
+        { "start": 45.0, "end": 60.0, "mode": "world", "fromPos": { "x": -600, "y": 2200 }, "hidden": true }
+      ]
+    }
+  ],
+  "speechBubbles": [
+    {
+      "id": "b_free",
+      "speakerId": "baker",
+      "start": 19.6,
+      "end": 21.4,
+      "text": "Hôm nay cháu biếu chú nhé!",
+      "offset": { "x": 10, "y": -205 },
+      "tailSide": "center"
+    },
+    {
+      "id": "b_refuse",
+      "speakerId": "man",
+      "start": 21.6,
+      "end": 23.8,
+      "text": "Không được, phải trả đủ tiền.",
+      "offset": { "x": 115, "y": -205 },
+      "tailSide": "left"
+    },
+    {
+      "id": "b_girl_letter",
+      "speakerId": "girl",
+      "start": 29.6,
+      "end": 32.5,
+      "text": "Ông gửi chú lá thư này ạ!",
+      "offset": { "x": -20, "y": -330 },
+      "tailSide": "right"
+    },
+    {
+      "id": "b_mother_bread",
+      "speakerId": "mother",
+      "start": 34.4,
+      "end": 37.8,
+      "text": "Ăn cho ấm bụng đi con.",
+      "offset": { "x": 10, "y": -195 },
+      "tailSide": "center"
+    }
+  ],
+  "narrationCaptions": [
+    {
+      "id": "vo_01",
+      "start": 0.2,
+      "end": 5.8,
+      "text": "Suốt ba năm, một người đàn ông mua hết bánh mì còn thừa của một cửa tiệm, nhưng chưa từng ăn dù chỉ một ổ."
+    },
+    {
+      "id": "vo_02",
+      "start": 6.1,
+      "end": 10.8,
+      "text": "Cứ đúng tám giờ tối, bất kể mưa hay nắng, ông đều xuất hiện, trả tiền rồi mang bánh đi."
+    },
+    {
+      "id": "vo_03",
+      "start": 11.1,
+      "end": 13.8,
+      "text": "Một hôm, chủ tiệm quyết định bí mật đi theo."
+    },
+    {
+      "id": "vo_04",
+      "start": 14.1,
+      "end": 18.8,
+      "text": "Anh phát hiện ông đang chia bánh cho những gia đình nghèo sống trong một khu nhà cũ."
+    },
+    {
+      "id": "vo_05",
+      "start": 19.1,
+      "end": 23.8,
+      "text": "Cảm động, anh đề nghị tặng bánh miễn phí, nhưng ông nhất quyết từ chối."
+    },
+    {
+      "id": "vo_06",
+      "start": 24.1,
+      "end": 26.8,
+      "text": "Rồi một ngày, ông đột nhiên biến mất."
+    },
+    {
+      "id": "vo_07",
+      "start": 27.1,
+      "end": 32.8,
+      "text": "Ba ngày sau, chủ tiệm mang bánh đến khu nhà. Một cô bé chạy tới đưa anh một lá thư."
+    },
+    {
+      "id": "vo_08",
+      "start": 33.1,
+      "end": 39.8,
+      "text": "Hóa ra, nhiều năm trước, người đàn ông từng là một đứa trẻ lang thang, được mẹ anh cứu đói bằng những ổ bánh miễn phí."
+    },
+    {
+      "id": "vo_09",
+      "start": 40.1,
+      "end": 44.8,
+      "text": "Khi biết cửa tiệm của bà sắp phá sản, ông bắt đầu mua hết bánh mỗi tối."
+    },
+    {
+      "id": "vo_10",
+      "start": 45.1,
+      "end": 49.8,
+      "text": "Ông không chỉ giúp người nghèo, mà còn âm thầm cứu lấy cửa tiệm của ân nhân."
+    },
+    {
+      "id": "vo_11",
+      "start": 50.1,
+      "end": 53.8,
+      "text": "Giờ đây, ông đang nằm viện và không còn đủ sức đạp xe."
+    },
+    {
+      "id": "vo_12",
+      "start": 54.1,
+      "end": 56.8,
+      "text": "Tối hôm đó, chủ tiệm chất đầy bánh lên chiếc xe của mình."
+    },
+    {
+      "id": "vo_13",
+      "start": 57.1,
+      "end": 59.8,
+      "text": "Tám giờ tối, chuyến xe bánh mì lại tiếp tục. Chỉ khác là lần này, người đạp xe đã thay đổi."
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "shot_01_bakery_buy",
+      "label": "00–06s · Tiệm Bánh Cuối Phố (8:00 PM)",
+      "start": 0.0,
+      "end": 6.0,
+      "from": { "x": 540, "y": 1105, "zoom": 1.02, "roll": 0 },
+      "to": { "x": 535, "y": 1120, "zoom": 1.24, "roll": 0 },
+      "springCamera": true,
+      "transition": "cut",
+      "handheldAmount": 0.22,
+      "bgBlur": 0.0,
+      "environment": "bakery_shop_night",
+      "grade": "warm_noir",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_02a_montage_clear",
+      "label": "06–08.5s · Montage Đêm Quang Đạp Xe",
+      "start": 6.0,
+      "end": 8.5,
+      "from": { "x": 420, "y": 1150, "zoom": 1.05, "roll": 0 },
+      "to": { "x": 620, "y": 1145, "zoom": 1.12, "roll": 0 },
+      "easing": "linear",
+      "transition": "crossfade",
+      "transitionDuration": 0.35,
+      "handheldAmount": 0.28,
+      "bgBlur": 0.0,
+      "environment": "alley_night_street",
+      "grade": "warm_noir",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_02b_montage_rain",
+      "label": "08.5–11s · Montage Đêm Mưa Tầm Tã",
+      "start": 8.5,
+      "end": 11.0,
+      "from": { "x": 430, "y": 1145, "zoom": 1.08, "roll": 0 },
+      "to": { "x": 635, "y": 1140, "zoom": 1.16, "roll": -0.4 },
+      "easing": "linear",
+      "transition": "crossfade",
+      "transitionDuration": 0.3,
+      "handheldAmount": 0.35,
+      "bgBlur": 0.0,
+      "environment": "alley_night_street",
+      "grade": "cool_rain",
+      "rainIntensity": 0.92
+    },
+    {
+      "id": "shot_03_alley_follow",
+      "label": "11–14s · Chủ Tiệm Bí Mật Bám Theo Trong Hẻm",
+      "start": 11.0,
+      "end": 14.0,
+      "from": { "x": 465, "y": 1160, "zoom": 1.0, "roll": 0 },
+      "to": { "x": 585, "y": 1150, "zoom": 1.08, "roll": 0 },
+      "easing": "easeInOutSine",
+      "transition": "crossfade",
+      "transitionDuration": 0.35,
+      "handheldAmount": 0.32,
+      "bgBlur": 0.0,
+      "environment": "alley_night_street",
+      "grade": "warm_noir",
+      "rainIntensity": 0.15
+    },
+    {
+      "id": "shot_04_tenement_share",
+      "label": "14–19s · Chia Bánh Trước Khu Nhà Cũ",
+      "start": 14.0,
+      "end": 19.0,
+      "from": { "x": 540, "y": 1135, "zoom": 1.0, "roll": 0 },
+      "to": { "x": 555, "y": 1125, "zoom": 1.18, "roll": 0 },
+      "springCamera": true,
+      "transition": "crossfade",
+      "transitionDuration": 0.42,
+      "handheldAmount": 0.22,
+      "bgBlur": 0.0,
+      "environment": "old_tenement_courtyard",
+      "grade": "warm_noir",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_05_refuse_free",
+      "label": "19–24s · Từ Chối Bánh Miễn Phí · Trả Đủ Tiền",
+      "start": 19.0,
+      "end": 24.0,
+      "from": { "x": 525, "y": 1105, "zoom": 1.24, "roll": 0 },
+      "to": { "x": 525, "y": 1095, "zoom": 1.34, "roll": 0 },
+      "springCamera": true,
+      "transition": "whip_zoom",
+      "transitionDuration": 0.32,
+      "handheldAmount": 0.24,
+      "bgBlur": 0.35,
+      "environment": "old_tenement_courtyard",
+      "grade": "warm_noir",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_06_empty_bakery",
+      "label": "24–27s · 8:00 PM · Tiệm Vắng Lặng Không Thấy Ông",
+      "start": 24.0,
+      "end": 27.0,
+      "from": { "x": 635, "y": 1045, "zoom": 1.16, "roll": 0 },
+      "to": { "x": 540, "y": 1085, "zoom": 1.0, "roll": 0 },
+      "easing": "easeOutCubic",
+      "transition": "dip_warm",
+      "transitionDuration": 0.45,
+      "handheldAmount": 0.14,
+      "bgBlur": 0.0,
+      "environment": "bakery_shop_night",
+      "grade": "cool_rain",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_07_girl_letter",
+      "label": "27–33s · Ba Ngày Sau · Cô Bé Trao Lá Thư",
+      "start": 27.0,
+      "end": 33.0,
+      "from": { "x": 550, "y": 1140, "zoom": 1.02, "roll": 0 },
+      "to": { "x": 500, "y": 1110, "zoom": 1.34, "roll": 0 },
+      "springCamera": true,
+      "transition": "crossfade",
+      "transitionDuration": 0.42,
+      "handheldAmount": 0.22,
+      "bgBlur": 0.18,
+      "environment": "old_tenement_courtyard",
+      "grade": "warm_noir",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_08_flashback_boy",
+      "label": "33–40s · Hồi Ức · Mẹ Chủ Tiệm Cứu Đói Đứa Trẻ",
+      "start": 33.0,
+      "end": 40.0,
+      "from": { "x": 530, "y": 1120, "zoom": 1.12, "roll": 0 },
+      "to": { "x": 530, "y": 1095, "zoom": 1.38, "roll": 0 },
+      "springCamera": true,
+      "transition": "dip_warm",
+      "transitionDuration": 0.5,
+      "handheldAmount": 0.18,
+      "bgBlur": 0.3,
+      "environment": "old_tenement_courtyard",
+      "grade": "warm_nostalgia",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_09_flashback_bills",
+      "label": "40–45s · Hồi Ức · Tiệm Vắng & Hóa Đơn Chưa Trả",
+      "start": 40.0,
+      "end": 45.0,
+      "from": { "x": 540, "y": 1120, "zoom": 1.08, "roll": 0 },
+      "to": { "x": 540, "y": 1145, "zoom": 1.32, "roll": 0 },
+      "springCamera": true,
+      "transition": "crossfade",
+      "transitionDuration": 0.44,
+      "handheldAmount": 0.18,
+      "bgBlur": 0.25,
+      "environment": "bakery_shop_night",
+      "grade": "warm_nostalgia",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_10a_split_screen",
+      "label": "45–48s · Split Screen · Cứu Tiệm & Cứu Người",
+      "start": 45.0,
+      "end": 48.0,
+      "from": { "x": 540, "y": 1100, "zoom": 1.0, "roll": 0 },
+      "to": { "x": 540, "y": 1100, "zoom": 1.0, "roll": 0 },
+      "transition": "cut",
+      "handheldAmount": 0.0,
+      "bgBlur": 0.0,
+      "environment": "bakery_shop_night",
+      "grade": "golden_hour",
+      "splitScreen": {
+        "topTime": 2.9,
+        "bottomTime": 16.8,
+        "topOffsetY": -480,
+        "bottomOffsetY": 380
+      }
+    },
+    {
+      "id": "shot_10b_man_smile_bike",
+      "label": "48–50s · Người Đàn Ông Mỉm Cười Đạp Xe Đi",
+      "start": 48.0,
+      "end": 50.0,
+      "from": { "x": 440, "y": 1150, "zoom": 1.18, "roll": 0 },
+      "to": { "x": 620, "y": 1140, "zoom": 1.28, "roll": 0 },
+      "springCamera": true,
+      "transition": "whip_zoom",
+      "transitionDuration": 0.28,
+      "handheldAmount": 0.22,
+      "bgBlur": 0.18,
+      "environment": "alley_night_street",
+      "grade": "golden_hour",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_11_hospital_window",
+      "label": "50–54s · Phòng Bệnh · Nhìn Xe Đạp Qua Cửa Sổ",
+      "start": 50.0,
+      "end": 54.0,
+      "from": { "x": 540, "y": 1075, "zoom": 1.0, "roll": 0 },
+      "to": { "x": 575, "y": 1015, "zoom": 1.24, "roll": 0 },
+      "easing": "easeInOutSine",
+      "transition": "crossfade",
+      "transitionDuration": 0.5,
+      "handheldAmount": 0.14,
+      "bgBlur": 0.0,
+      "environment": "hospital_room_window",
+      "grade": "cool_rain",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_12a_baker_packs",
+      "label": "54–57s · Chủ Tiệm Chất Đầy Bánh Lên Xe Đạp",
+      "start": 54.0,
+      "end": 57.0,
+      "from": { "x": 500, "y": 1145, "zoom": 1.05, "roll": 0 },
+      "to": { "x": 530, "y": 1135, "zoom": 1.22, "roll": 0 },
+      "springCamera": true,
+      "transition": "cut",
+      "handheldAmount": 0.22,
+      "bgBlur": 0.0,
+      "environment": "bakery_shop_night",
+      "grade": "warm_noir",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_12b_finale_continue",
+      "label": "57–60s · 8:00 PM · Chuyến Xe Bánh Mì Tiếp Tục (Fade Out)",
+      "start": 57.0,
+      "end": 60.0,
+      "from": { "x": 490, "y": 1155, "zoom": 1.05, "roll": 0 },
+      "to": { "x": 620, "y": 1145, "zoom": 1.14, "roll": 0 },
+      "easing": "easeOutCubic",
+      "transition": "crossfade",
+      "transitionDuration": 0.42,
+      "fadeToBlack": 1.15,
+      "handheldAmount": 0.2,
+      "bgBlur": 0.0,
+      "environment": "alley_night_street",
+      "grade": "golden_hour",
+      "rainIntensity": 0.0
+    }
+  ]
+}

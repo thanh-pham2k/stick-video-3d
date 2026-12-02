@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" data-pivot="90,206">
+  <defs>
+    <radialGradient id="gownGrad" cx="38%" cy="32%" r="74%">
+      <stop offset="0%" stop-color="#D7E6EE" />
+      <stop offset="72%" stop-color="#B9D2E0" />
+      <stop offset="100%" stop-color="#8FAEC0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Pale blue-white striped hospital gown -->
+  <path d="M 22 52 C 19 12, 161 12, 158 52 C 168 118, 162 196, 126 206 Q 90 214, 54 206 C 18 196, 12 118, 22 52 Z"
+        fill="url(#gownGrad)" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Vertical pale hospital gown stripes -->
+  <rect x="52" y="34" width="6" height="168" fill="#82A8BD" opacity="0.35" />
+  <rect x="87" y="42" width="6" height="166" fill="#82A8BD" opacity="0.35" />
+  <rect x="122" y="34" width="6" height="168" fill="#82A8BD" opacity="0.35" />
+
+  <!-- Cast shadow from head -->
+  <ellipse cx="90" cy="30" rx="54" ry="16" fill="#0B0908" opacity="0.2" />
+
+  <!-- Soft V collar -->
+  <path d="M 64 34 L 90 66 L 116 34" fill="none" stroke="#111116" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 22 52 C 19 12, 161 12, 158 52 C 168 118, 162 196, 126 206 Q 90 214, 54 206 C 18 196, 12 118, 22 52 Z"
+        fill="none" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+</svg>

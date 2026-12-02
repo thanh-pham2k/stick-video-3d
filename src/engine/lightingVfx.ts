@@ -153,7 +153,7 @@ export function renderRainLayer(timeSec: number, intensity: number): string {
 
 /** Volumetric downward light cones locked to the exact brass pendant dome layer (Café/Loft only) */
 export function renderPendantLightCones(envId: EnvironmentId, timeSec: number, lighting: LightingConfig): string {
-  if (envId === 'vietnam_village_path' || envId === 'vietnam_old_house') {
+  if (envId !== 'midnight_cafe_counter' && envId !== 'golden_hour_studio') {
     return '';
   }
 

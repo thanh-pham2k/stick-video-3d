@@ -1,55 +1,79 @@
 {
-  "sceneId": "hybrid_poc_chen_tra",
-  "title": "Chén Trà Về Nhà · Hybrid SVG + Remotion POC",
+  "sceneId": "bread_man_story",
+  "title": "Người Đàn Ông Mua Hết Bánh Mì",
   "renderMode": "hybrid_svg",
   "keyframes": [
     {
       "id": "kf_01",
-      "time": 0.9,
-      "label": "Shot 1 · Hybrid SVG Cottage, Backpack, Helmet & Folded Letter",
+      "time": 2.9,
+      "label": "00–06s · Tiệm Bánh 8:00 PM · Đặt Tiền Lấy Bánh",
       "file": "/qa-frames/kf_01.png"
     },
     {
       "id": "kf_02",
-      "time": 3.35,
-      "label": "Shot 2 · Remotion Whip-Zoom MCU + Lip-Sync Viseme (\"Sắp về...\")",
+      "time": 9.7,
+      "label": "06–11s · Montage Đêm Mưa · Đạp Xe Chở Bánh",
       "file": "/qa-frames/kf_02.png"
     },
     {
       "id": "kf_03",
-      "time": 5.05,
-      "label": "Shot 3 · Remotion Dip-Warm Transition Into Golden Dusk",
+      "time": 12.5,
+      "label": "11–14s · Chủ Tiệm Bí Mật Bám Theo Trong Hẻm",
       "file": "/qa-frames/kf_03.png"
     },
     {
       "id": "kf_04",
-      "time": 6.15,
-      "label": "Shot 3 · Golden-Hour Comrade Laugh + Optical Sun Bloom",
+      "time": 16.8,
+      "label": "14–19s · Chia Bánh Trước Khu Nhà Tập Thể Cũ",
       "file": "/qa-frames/kf_04.png"
     },
     {
       "id": "kf_05",
-      "time": 7.82,
-      "label": "Shot 4 · Smooth Crossfade Transition Into Old House Courtyard",
+      "time": 22,
+      "label": "19–24s · Từ Chối Bánh Miễn Phí · Trả Đủ Tiền",
       "file": "/qa-frames/kf_05.png"
     },
     {
       "id": "kf_06",
-      "time": 9,
-      "label": "Shot 4 · Mother External SVG Headscarf, Bà Ba & Steaming Enamel Cup",
+      "time": 25.6,
+      "label": "24–27s · 8:00 PM · Tiệm Vắng Lặng Không Thấy Ông",
       "file": "/qa-frames/kf_06.png"
     },
     {
       "id": "kf_07",
-      "time": 11.45,
-      "label": "Shot 5 · Spring Punch-In Reunion + Cup Handoff + Lip-Sync",
+      "time": 30.8,
+      "label": "27–33s · Ba Ngày Sau · Cô Bé Trao Phong Bì Thư",
       "file": "/qa-frames/kf_07.png"
     },
     {
       "id": "kf_08",
-      "time": 14.4,
-      "label": "Shot 6 · Full-Body Courtyard Tableau (SVG Window, Bench & Film Grain)",
+      "time": 36.6,
+      "label": "33–40s · Flashback · Mẹ Chủ Tiệm Cứu Đói Đứa Trẻ",
       "file": "/qa-frames/kf_08.png"
+    },
+    {
+      "id": "kf_09",
+      "time": 42.6,
+      "label": "40–45s · Flashback · Tiệm Vắng & Hóa Đơn Chưa Trả",
+      "file": "/qa-frames/kf_09.png"
+    },
+    {
+      "id": "kf_10",
+      "time": 46.5,
+      "label": "45–50s · Split Screen · Cứu Tiệm & Giúp Người Nghèo",
+      "file": "/qa-frames/kf_10.png"
+    },
+    {
+      "id": "kf_11",
+      "time": 52,
+      "label": "50–54s · Phòng Bệnh · Nhìn Chiếc Xe Đạp Qua Cửa Sổ",
+      "file": "/qa-frames/kf_11.png"
+    },
+    {
+      "id": "kf_12",
+      "time": 58.3,
+      "label": "57–60s · 8:00 PM · Chuyến Xe Bánh Mì Tiếp Tục",
+      "file": "/qa-frames/kf_12.png"
     }
   ]
 }
