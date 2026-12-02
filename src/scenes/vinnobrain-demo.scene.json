@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vinnobrain_duong_ve_nha",
+  "title": "Đường Về Nhà · Vin No Brain Reference Demo",
+  "logline": "A young Vietnamese soldier marches home along a sunlit village lane, recalls his comrade's warm laughter at dusk, and reunites quietly with his mother on the terracotta porch of their old yellow house.",
+  "duration": 15.0,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "environment": "vietnam_village_path",
+  "lighting": {
+    "grade": "daylight_crisp",
+    "keyLightPos": { "x": 760, "y": 240 },
+    "keyLightColor": "#FFE1A0",
+    "keyLightIntensity": 1.0,
+    "rimLightColor": "#FFD58A",
+    "rimLightIntensity": 0.75,
+    "ambientColor": "#87B6DC",
+    "rainIntensity": 0.0,
+    "dustMotes": 0.35,
+    "vignetteStrength": 0.45
+  },
+  "characters": [
+    {
+      "id": "son",
+      "name": "Người Con",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "soldier_olive",
+      "hairStyle": "combed_side_part",
+      "initialViewMode": "side_profile",
+      "helmet": true,
+      "backpack": true,
+      "scars": true,
+      "scale": 1.24,
+      "basePos": { "x": 250, "y": 1545 },
+      "initialFacing": 1,
+      "zDepth": 0.96,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 2.8,
+          "clip": "side_march_walk",
+          "viewMode": "side_profile",
+          "fromPos": { "x": 250, "y": 1545 },
+          "toPos": { "x": 560, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "soldier_olive",
+          "helmet": true,
+          "backpack": true,
+          "scars": true,
+          "easing": "linear"
+        },
+        {
+          "start": 2.8,
+          "end": 5.0,
+          "clip": "stand_pause_turn",
+          "viewMode": "three_quarter",
+          "fromPos": { "x": 560, "y": 1545 },
+          "toPos": { "x": 560, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "soldier_olive",
+          "helmet": true,
+          "backpack": true,
+          "scars": true,
+          "blendIn": 0.25
+        },
+        {
+          "start": 5.0,
+          "end": 8.0,
+          "clip": "stand_calm_front",
+          "viewMode": "front",
+          "fromPos": { "x": 675, "y": 1545 },
+          "toPos": { "x": 675, "y": 1545 },
+          "facing": 1,
+          "skinOverride": "soldier_olive",
+          "helmet": true,
+          "backpack": false,
+          "scars": true,
+          "blendIn": 0.1
+        },
+        {
+          "start": 8.0,
+          "end": 10.4,
+          "clip": "walk_home_step",
+          "viewMode": "front",
+          "fromPos": { "x": 270, "y": 1555 },
+          "toPos": { "x": 420, "y": 1555 },
+          "facing": 1,
+          "skinOverride": "son_slate_shirt",
+          "helmet": false,
+          "backpack": false,
+          "scars": true,
+          "easing": "easeOutCubic"
+        },
+        {
+          "start": 10.4,
+          "end": 15.0,
+          "clip": "stand_reunion_son",
+          "viewMode": "front",
+          "fromPos": { "x": 420, "y": 1555 },
+          "toPos": { "x": 420, "y": 1555 },
+          "facing": 1,
+          "skinOverride": "son_slate_shirt",
+          "helmet": false,
+          "backpack": false,
+          "scars": true,
+          "blendIn": 0.35
+        }
+      ],
+      "emotions": [
+        { "time": 0.0, "emotion": "calm_stoic", "intensity": 1.0, "lookAt": { "type": "world", "x": 960, "y": 980 } },
+        { "time": 2.8, "emotion": "determined", "intensity": 0.9, "lookAt": { "type": "world", "x": 820, "y": 960 } },
+        { "time": 5.0, "emotion": "warm_smile", "intensity": 0.95, "lookAt": { "type": "character", "id": "comrade" } },
+        { "time": 8.0, "emotion": "touched", "intensity": 0.85, "lookAt": { "type": "character", "id": "mother" } },
+        { "time": 10.2, "emotion": "warm_smile", "intensity": 1.0, "lookAt": { "type": "world", "x": 540, "y": 1040 } }
+      ]
+    },
+    {
+      "id": "comrade",
+      "name": "Đồng Chí",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "comrade_olive",
+      "hairStyle": "spiky_bangs",
+      "initialViewMode": "front",
+      "helmet": true,
+      "backpack": false,
+      "scars": false,
+      "scale": 1.22,
+      "basePos": { "x": 425, "y": 1545 },
+      "initialFacing": 1,
+      "zDepth": 0.99,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 5.0,
+          "end": 8.0,
+          "clip": "shoulder_drape_laugh",
+          "viewMode": "front",
+          "fromPos": { "x": 415, "y": 1545 },
+          "toPos": { "x": 415, "y": 1545 },
+          "facing": 1,
+          "helmet": true,
+          "backpack": false,
+          "scars": false,
+          "hidden": false
+        },
+        {
+          "start": 8.0,
+          "end": 15.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        }
+      ],
+      "emotions": [
+        { "time": 0.0, "emotion": "neutral", "intensity": 0.5 },
+        { "time": 4.9, "emotion": "wide_laugh", "intensity": 1.0, "lookAt": { "type": "character", "id": "son" } },
+        { "time": 8.0, "emotion": "neutral", "intensity": 0.5 }
+      ]
+    },
+    {
+      "id": "mother",
+      "name": "Người Mẹ",
+      "rigStyle": "vinnobrain_bean",
+      "skin": "mother_brown_baba",
+      "hairStyle": "mother_headscarf",
+      "initialViewMode": "front",
+      "helmet": false,
+      "backpack": false,
+      "scars": false,
+      "scale": 1.08,
+      "basePos": { "x": 636, "y": 1555 },
+      "initialFacing": -1,
+      "zDepth": 1.04,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 8.0,
+          "clip": "stand_calm_front",
+          "hidden": true
+        },
+        {
+          "start": 8.0,
+          "end": 10.4,
+          "clip": "stand_calm_front",
+          "viewMode": "front",
+          "fromPos": { "x": 636, "y": 1555 },
+          "toPos": { "x": 636, "y": 1555 },
+          "facing": -1,
+          "hidden": false
+        },
+        {
+          "start": 10.4,
+          "end": 15.0,
+          "clip": "head_lean_reunion",
+          "viewMode": "front",
+          "fromPos": { "x": 636, "y": 1555 },
+          "toPos": { "x": 636, "y": 1555 },
+          "facing": -1,
+          "hidden": false,
+          "blendIn": 0.35
+        }
+      ],
+      "emotions": [
+        { "time": 0.0, "emotion": "neutral", "intensity": 0.5 },
+        { "time": 8.0, "emotion": "surprised", "intensity": 0.85, "lookAt": { "type": "character", "id": "son" } },
+        { "time": 8.9, "emotion": "happy_crescent", "intensity": 1.0, "lookAt": { "type": "character", "id": "son" } }
+      ]
+    }
+  ],
+  "props": [],
+  "speechBubbles": [
+    {
+      "id": "bubble_comrade",
+      "speakerId": "comrade",
+      "start": 5.25,
+      "end": 7.8,
+      "text": "Nhớ về thăm mẹ nhé!",
+      "offset": { "x": 15, "y": -205 },
+      "tailSide": "left"
+    },
+    {
+      "id": "bubble_mother",
+      "speakerId": "mother",
+      "start": 8.75,
+      "end": 10.25,
+      "text": "Con trai về rồi!",
+      "offset": { "x": 20, "y": -175 },
+      "tailSide": "center"
+    },
+    {
+      "id": "bubble_son",
+      "speakerId": "son",
+      "start": 10.7,
+      "end": 12.6,
+      "text": "Con về rồi, mẹ ơi.",
+      "offset": { "x": -10, "y": -185 },
+      "tailSide": "center"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "shot_1_village_walk",
+      "label": "Shot 1 · Wide Tracking Side-Profile",
+      "start": 0.0,
+      "end": 2.8,
+      "from": { "x": 420, "y": 1155, "zoom": 1.02, "roll": 0 },
+      "to": { "x": 555, "y": 1155, "zoom": 1.08, "roll": 0 },
+      "easing": "linear",
+      "handheldAmount": 0.25,
+      "bgBlur": 0.0,
+      "environment": "vietnam_village_path",
+      "grade": "daylight_crisp",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_2_mcu_pause",
+      "label": "Shot 2 · MCU Profile Pause & Scars",
+      "start": 2.8,
+      "end": 5.0,
+      "from": { "x": 560, "y": 1075, "zoom": 1.54, "roll": 0 },
+      "to": { "x": 560, "y": 1055, "zoom": 1.66, "roll": 0 },
+      "easing": "easeInOutSine",
+      "handheldAmount": 0.28,
+      "bgBlur": 0.35,
+      "environment": "vietnam_village_path",
+      "grade": "daylight_crisp",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_3_dusk_comrades",
+      "label": "Shot 3 · Golden-Hour Two-Shot Laugh",
+      "start": 5.0,
+      "end": 8.0,
+      "from": { "x": 545, "y": 1080, "zoom": 1.24, "roll": 0 },
+      "to": { "x": 545, "y": 1065, "zoom": 1.32, "roll": 0 },
+      "easing": "easeInOutSine",
+      "handheldAmount": 0.32,
+      "bgBlur": 0.28,
+      "environment": "vietnam_village_path",
+      "grade": "golden_hour",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_4_porch_arrival",
+      "label": "Shot 4 · Old House Porch Establish",
+      "start": 8.0,
+      "end": 10.4,
+      "from": { "x": 530, "y": 1110, "zoom": 1.0, "roll": 0 },
+      "to": { "x": 540, "y": 1110, "zoom": 1.06, "roll": 0 },
+      "easing": "easeOutCubic",
+      "handheldAmount": 0.22,
+      "bgBlur": 0.0,
+      "environment": "vietnam_old_house",
+      "grade": "warm_nostalgia",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_5_closeup_reunion",
+      "label": "Shot 5 · Intimate Head-Lean Close-Up",
+      "start": 10.4,
+      "end": 12.8,
+      "from": { "x": 518, "y": 1055, "zoom": 1.56, "roll": 0 },
+      "to": { "x": 518, "y": 1045, "zoom": 1.68, "roll": 0 },
+      "easing": "easeInOutSine",
+      "handheldAmount": 0.24,
+      "bgBlur": 0.45,
+      "environment": "vietnam_old_house",
+      "grade": "warm_nostalgia",
+      "rainIntensity": 0.0
+    },
+    {
+      "id": "shot_6_iconic_tableau",
+      "label": "Shot 6 · Iconic Full-Body Pull-Back",
+      "start": 12.8,
+      "end": 15.0,
+      "from": { "x": 540, "y": 1095, "zoom": 1.18, "roll": 0 },
+      "to": { "x": 540, "y": 1115, "zoom": 1.0, "roll": 0 },
+      "easing": "easeOutCubic",
+      "handheldAmount": 0.16,
+      "bgBlur": 0.0,
+      "environment": "vietnam_old_house",
+      "grade": "warm_nostalgia",
+      "rainIntensity": 0.0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" data-pivot="110,110">
+  <defs>
+    <clipPath id="sonHairClip">
+      <circle cx="110" cy="110" r="88.5" />
+    </clipPath>
+    <linearGradient id="hairBaseGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2D2826" />
+      <stop offset="60%" stop-color="#191616" />
+      <stop offset="100%" stop-color="#100E0F" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#sonHairClip)">
+    <!-- Hand-combed dark side-part hair cap -->
+    <path d="M 14 102 Q 66 74, 128 76 Q 170 78, 206 86 L 206 10 L 14 10 Z"
+          fill="url(#hairBaseGrad)" stroke="#111116" stroke-width="4.5" />
+    <!-- Subtle side-part notch -->
+    <path d="M 52 84 L 64 74 L 74 82" fill="none" stroke="#111116" stroke-width="3.4" stroke-linejoin="round" />
+    <!-- Layered combed hair sheen strands -->
+    <path d="M 38 78 Q 102 52, 180 66" fill="none" stroke="#5C534C" stroke-width="3.2" stroke-linecap="round" opacity="0.68" />
+    <path d="M 50 58 Q 108 36, 170 50" fill="none" stroke="#5C534C" stroke-width="2.8" stroke-linecap="round" opacity="0.56" />
+    <path d="M 68 42 Q 110 26, 154 36" fill="none" stroke="#6E645C" stroke-width="2.4" stroke-linecap="round" opacity="0.46" />
+  </g>
+</svg>

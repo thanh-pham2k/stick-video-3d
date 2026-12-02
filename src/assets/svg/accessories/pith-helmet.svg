@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" data-pivot="140,104">
+  <defs>
+    <radialGradient id="domeGrad" cx="38%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#929B66" />
+      <stop offset="58%" stop-color="#767F4E" />
+      <stop offset="100%" stop-color="#4A5130" />
+    </radialGradient>
+    <linearGradient id="brimGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#454B2C" />
+      <stop offset="45%" stop-color="#6B7347" />
+      <stop offset="100%" stop-color="#3E4428" />
+    </linearGradient>
+    <radialGradient id="badgeGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#DC4437" />
+      <stop offset="100%" stop-color="#96241D" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft brim cast shadow onto brow -->
+  <ellipse cx="140" cy="112" rx="112" ry="14" fill="#10120B" opacity="0.24" />
+
+  <!-- Helmet Dome -->
+  <path d="M 48 102 C 50 28, 230 28, 232 102 Z"
+        fill="url(#domeGrad)" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Subtle canvas crown seam & warm top rim highlight -->
+  <path d="M 86 58 Q 140 34, 194 58" fill="none" stroke="#B7C089" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+  <path d="M 56 90 Q 140 76, 224 90" fill="none" stroke="#363B22" stroke-width="2.6" opacity="0.5" />
+
+  <!-- Metal ventilation button on crown -->
+  <ellipse cx="140" cy="44" rx="10" ry="6" fill="#525936" stroke="#111116" stroke-width="3.6" />
+  <circle cx="138" cy="43" r="2.2" fill="#B7C089" opacity="0.7" />
+
+  <!-- Side ventilation eyelets -->
+  <circle cx="82" cy="74" r="4" fill="#323720" stroke="#111116" stroke-width="2" />
+  <circle cx="198" cy="74" r="4" fill="#323720" stroke="#111116" stroke-width="2" />
+
+  <!-- Wide Curved Helmet Brim -->
+  <path d="M 14 104 Q 140 84, 266 104 Q 140 128, 14 104 Z"
+        fill="url(#brimGrad)" stroke="#111116" stroke-width="6.2" stroke-linejoin="round" />
+  <!-- Brim upper bevel highlight -->
+  <path d="M 32 102 Q 140 88, 248 102" fill="none" stroke="#A6AF7B" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Embossed Red Circle & Golden Star Badge -->
+  <g id="helmet_badge" transform="translate(140, 74)">
+    <circle cx="0" cy="0" r="18" fill="url(#badgeGrad)" stroke="#111116" stroke-width="3.4" />
+    <circle cx="0" cy="0" r="14.5" fill="none" stroke="#F4D37C" stroke-width="1.4" opacity="0.75" />
+    <polygon points="0,-10.5 3.1,-3.3 10.6,-2.8 4.6,2.2 6.5,9.6 0,5.5 -6.5,9.6 -4.6,2.2 -10.6,-2.8 -3.1,-3.3"
+             fill="#FCE694" stroke="#6E1A14" stroke-width="0.9" stroke-linejoin="round" />
+  </g>
+</svg>

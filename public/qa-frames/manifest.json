@@ -1,0 +1,55 @@
+{
+  "sceneId": "hybrid_poc_chen_tra",
+  "title": "Chén Trà Về Nhà · Hybrid SVG + Remotion POC",
+  "renderMode": "hybrid_svg",
+  "keyframes": [
+    {
+      "id": "kf_01",
+      "time": 0.9,
+      "label": "Shot 1 · Hybrid SVG Cottage, Backpack, Helmet & Folded Letter",
+      "file": "/qa-frames/kf_01.png"
+    },
+    {
+      "id": "kf_02",
+      "time": 3.35,
+      "label": "Shot 2 · Remotion Whip-Zoom MCU + Lip-Sync Viseme (\"Sắp về...\")",
+      "file": "/qa-frames/kf_02.png"
+    },
+    {
+      "id": "kf_03",
+      "time": 5.05,
+      "label": "Shot 3 · Remotion Dip-Warm Transition Into Golden Dusk",
+      "file": "/qa-frames/kf_03.png"
+    },
+    {
+      "id": "kf_04",
+      "time": 6.15,
+      "label": "Shot 3 · Golden-Hour Comrade Laugh + Optical Sun Bloom",
+      "file": "/qa-frames/kf_04.png"
+    },
+    {
+      "id": "kf_05",
+      "time": 7.82,
+      "label": "Shot 4 · Smooth Crossfade Transition Into Old House Courtyard",
+      "file": "/qa-frames/kf_05.png"
+    },
+    {
+      "id": "kf_06",
+      "time": 9,
+      "label": "Shot 4 · Mother External SVG Headscarf, Bà Ba & Steaming Enamel Cup",
+      "file": "/qa-frames/kf_06.png"
+    },
+    {
+      "id": "kf_07",
+      "time": 11.45,
+      "label": "Shot 5 · Spring Punch-In Reunion + Cup Handoff + Lip-Sync",
+      "file": "/qa-frames/kf_07.png"
+    },
+    {
+      "id": "kf_08",
+      "time": 14.4,
+      "label": "Shot 6 · Full-Body Courtyard Tableau (SVG Window, Bench & Film Grain)",
+      "file": "/qa-frames/kf_08.png"
+    }
+  ]
+}

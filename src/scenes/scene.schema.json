@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kinetica Director Scene Document",
+  "description": "Declarative, reusable JSON schema for 2.5D animated storytelling videos supporting Vin No Brain Bean-Stickman and Editorial Articulated rigs.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "fps",
+    "duration",
+    "width",
+    "height",
+    "environment",
+    "lighting",
+    "characters",
+    "props",
+    "cameraShots"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "logline": { "type": "string" },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 60 },
+    "duration": { "type": "number", "minimum": 1, "maximum": 120 },
+    "width": { "type": "integer", "default": 1080 },
+    "height": { "type": "integer", "default": 1920 },
+    "environment": {
+      "enum": [
+        "vietnam_village_path",
+        "vietnam_old_house",
+        "midnight_cafe_counter",
+        "golden_hour_studio"
+      ]
+    },
+    "lighting": {
+      "type": "object",
+      "required": ["grade", "keyLightPos", "keyLightColor", "keyLightIntensity", "ambientColor", "rimLightColor", "rimLightIntensity", "rainIntensity", "dustMotes", "vignetteStrength"],
+      "properties": {
+        "grade": { "enum": ["warm_nostalgia", "daylight_crisp", "warm_noir", "golden_hour", "cool_rain"] },
+        "keyLightPos": { "$ref": "#/definitions/Vec2" },
+        "keyLightColor": { "type": "string" },
+        "keyLightIntensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ambientColor": { "type": "string" },
+        "rimLightColor": { "type": "string" },
+        "rimLightIntensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rainIntensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "dustMotes": { "type": "number", "minimum": 0, "maximum": 1 },
+        "vignetteStrength": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "skin", "hairStyle", "basePos", "zDepth", "initialFacing", "motions", "emotions"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "rigStyle": { "enum": ["vinnobrain_bean", "editorial_stylized"] },
+          "initialViewMode": { "enum": ["front", "three_quarter", "side_profile"] },
+          "skin": {
+            "enum": [
+              "soldier_olive",
+              "comrade_olive",
+              "son_slate_shirt",
+              "mother_brown_baba",
+              "ochre_trench",
+              "slate_hoodie",
+              "sage_blazer",
+              "crimson_bomber"
+            ]
+          },
+          "hairStyle": {
+            "enum": [
+              "combed_side_part",
+              "spiky_bangs",
+              "mother_headscarf",
+              "espresso_bob",
+              "tousled_crop",
+              "sleek_bun",
+              "wavy_part"
+            ]
+          },
+          "glasses": { "type": "boolean" },
+          "helmet": { "type": "boolean" },
+          "backpack": { "type": "boolean" },
+          "scars": { "type": "boolean" },
+          "scale": { "type": "number", "minimum": 0.4, "maximum": 2.0 },
+          "basePos": { "$ref": "#/definitions/Vec2" },
+          "zDepth": { "type": "number", "minimum": 0.5, "maximum": 1.3 },
+          "seated": { "type": "boolean" },
+          "initialFacing": { "enum": [1, -1] },
+          "motions": { "type": "array" },
+          "emotions": { "type": "array" }
+        }
+      }
+    },
+    "props": { "type": "array" },
+    "speechBubbles": { "type": "array" },
+    "cameraShots": { "type": "array", "minItems": 1 }
+  },
+  "definitions": {
+    "Vec2": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

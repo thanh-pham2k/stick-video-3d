@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" data-pivot="90,206">
+  <defs>
+    <radialGradient id="slateShirtGrad" cx="35%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#6F849E" />
+      <stop offset="65%" stop-color="#586B82" />
+      <stop offset="100%" stop-color="#384658" />
+    </radialGradient>
+  </defs>
+
+  <!-- Iconic rounded bean silhouette -->
+  <path d="M 22 52 C 19 12, 161 12, 158 52 C 169 124, 163 206, 126 212 Q 90 220, 54 212 C 17 206, 11 124, 22 52 Z"
+        fill="url(#slateShirtGrad)" stroke="#111116" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Soft directional cotton highlight & bottom shadow fold -->
+  <path d="M 34 62 C 30 102, 32 152, 42 190" fill="none" stroke="#96ADC9" stroke-width="3.5" stroke-linecap="round" opacity="0.34" />
+  <path d="M 52 196 Q 90 206, 128 196" fill="none" stroke="#2B3745" stroke-width="3" stroke-linecap="round" opacity="0.42" />
+
+  <!-- Cast shadow from head -->
+  <ellipse cx="90" cy="30" rx="54" ry="18" fill="#0D0B0B" opacity="0.24" />
+
+  <!-- Clean folded button-down shirt collar -->
+  <path d="M 68 34 L 90 66 L 112 34" fill="none" stroke="#111116" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 66 36 L 82 54 L 68 58 Z" fill="#4E6075" stroke="#111116" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M 114 36 L 98 54 L 112 58 Z" fill="#4E6075" stroke="#111116" stroke-width="2.4" stroke-linejoin="round" />
+
+  <!-- Subtle button placket & dark buttons -->
+  <line x1="90" y1="68" x2="90" y2="205" stroke="#2D3947" stroke-width="2.4" opacity="0.55" />
+  <circle cx="90" cy="88" r="4.3" fill="#14161D" />
+  <circle cx="90" cy="116" r="4.3" fill="#14161D" />
+  <circle cx="90" cy="144" r="4.3" fill="#14161D" />
+  <circle cx="90" cy="172" r="4.3" fill="#14161D" />
+</svg>

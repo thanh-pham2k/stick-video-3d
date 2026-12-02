@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-02T07:55:03.004Z",
+  "sceneId": "hybrid_poc_chen_tra",
+  "externalAssetsLoaded": 12,
+  "registryBytes": 28845,
+  "before": {
+    "mode": "procedural_legacy",
+    "avgComposeMs": 1.5,
+    "avgRasterMs": 208.34,
+    "avgTotalMs": 209.84,
+    "avgSvgKb": 35.3,
+    "avgMountedSvgAssets": 0,
+    "estimatedFpsHeadless": 4.8
+  },
+  "after": {
+    "mode": "hybrid_svg",
+    "avgComposeMs": 1.73,
+    "avgRasterMs": 243.63,
+    "avgTotalMs": 245.36,
+    "avgSvgKb": 46.1,
+    "avgMountedSvgAssets": 6.3,
+    "estimatedFpsHeadless": 4.1
+  },
+  "comparisonImage": "/qa-frames/before_after_compare.png"
+}

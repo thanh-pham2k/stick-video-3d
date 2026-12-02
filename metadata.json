@@ -1,0 +1,6 @@
+{
+  "name": "Kinetica Director",
+  "description": "Reusable 2.5D storytelling animation engine with modular SVG character rigs, analytical IK, camera direction, and deterministic MP4 rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" data-pivot="300,225">
+  <defs>
+    <linearGradient id="shutterWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5E3E2A" />
+      <stop offset="100%" stop-color="#3E271A" />
+    </linearGradient>
+    <linearGradient id="frameWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#482F1F" />
+      <stop offset="100%" stop-color="#2D1C12" />
+    </linearGradient>
+    <linearGradient id="interiorDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140E0A" />
+      <stop offset="65%" stop-color="#261B14" />
+      <stop offset="100%" stop-color="#36261B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ambient cast shadow behind open shutters and frame -->
+  <rect x="44" y="54" width="522" height="366" rx="4" fill="#21170E" opacity="0.26" />
+
+  <!-- Carved Decorative Upper Timber Lintel -->
+  <rect x="108" y="18" width="384" height="22" rx="3" fill="url(#frameWood)" stroke="#170F0A" stroke-width="4" />
+  <line x1="116" y1="24" x2="484" y2="24" stroke="#8C6344" stroke-width="2" opacity="0.4" />
+
+  <!-- Left Open Hinged Wooden Louver Shutter (Cửa Chớp Gỗ) -->
+  <g transform="translate(36, 44)">
+    <rect x="0" y="0" width="92" height="362" fill="url(#shutterWood)" stroke="#170F0A" stroke-width="4.5" />
+    <rect x="13" y="16" width="66" height="148" fill="#3A2518" stroke="#170F0A" stroke-width="3" />
+    <rect x="13" y="196" width="66" height="148" fill="#3A2518" stroke="#170F0A" stroke-width="3" />
+    <g stroke="#7A5339" stroke-width="3.2" opacity="0.62">
+      <line x1="18" y1="44" x2="74" y2="44" /><line x1="18" y1="70" x2="74" y2="70" />
+      <line x1="18" y1="96" x2="74" y2="96" /><line x1="18" y1="122" x2="74" y2="122" />
+      <line x1="18" y1="148" x2="74" y2="148" />
+      <line x1="18" y1="224" x2="74" y2="224" /><line x1="18" y1="250" x2="74" y2="250" />
+      <line x1="18" y1="276" x2="74" y2="276" /><line x1="18" y1="302" x2="74" y2="302" />
+      <line x1="18" y1="328" x2="74" y2="328" />
+    </g>
+    <!-- Forged iron strap hinges -->
+    <rect x="78" y="42" width="22" height="11" rx="2" fill="#23201E" stroke="#111010" stroke-width="2" />
+    <rect x="78" y="308" width="22" height="11" rx="2" fill="#23201E" stroke="#111010" stroke-width="2" />
+  </g>
+
+  <!-- Right Open Hinged Wooden Louver Shutter -->
+  <g transform="translate(472, 44)">
+    <rect x="0" y="0" width="92" height="362" fill="url(#shutterWood)" stroke="#170F0A" stroke-width="4.5" />
+    <rect x="13" y="16" width="66" height="148" fill="#3A2518" stroke="#170F0A" stroke-width="3" />
+    <rect x="13" y="196" width="66" height="148" fill="#3A2518" stroke="#170F0A" stroke-width="3" />
+    <g stroke="#7A5339" stroke-width="3.2" opacity="0.62">
+      <line x1="18" y1="44" x2="74" y2="44" /><line x1="18" y1="70" x2="74" y2="70" />
+      <line x1="18" y1="96" x2="74" y2="96" /><line x1="18" y1="122" x2="74" y2="122" />
+      <line x1="18" y1="148" x2="74" y2="148" />
+      <line x1="18" y1="224" x2="74" y2="224" /><line x1="18" y1="250" x2="74" y2="250" />
+      <line x1="18" y1="276" x2="74" y2="276" /><line x1="18" y1="302" x2="74" y2="302" />
+      <line x1="18" y1="328" x2="74" y2="328" />
+    </g>
+    <!-- Forged iron strap hinges -->
+    <rect x="-8" y="42" width="22" height="11" rx="2" fill="#23201E" stroke="#111010" stroke-width="2" />
+    <rect x="-8" y="308" width="22" height="11" rx="2" fill="#23201E" stroke="#111010" stroke-width="2" />
+  </g>
+
+  <!-- Deep Shaded House Interior & Soft Draped Curtain Hint -->
+  <rect x="142" y="56" width="316" height="338" fill="url(#interiorDepth)" />
+  <path d="M 142 56 L 198 56 Q 178 190, 152 300 L 142 300 Z" fill="#5E4D3D" opacity="0.22" />
+  <path d="M 458 56 L 402 56 Q 422 190, 448 300 L 458 300 Z" fill="#5E4D3D" opacity="0.22" />
+
+  <!-- Turned Vertical Wooden Bars (Song Cửa Gỗ) -->
+  <g fill="url(#shutterWood)" stroke="#140D09" stroke-width="2.6">
+    <rect x="184" y="56" width="15" height="338" />
+    <rect x="240" y="56" width="15" height="338" />
+    <rect x="292.5" y="56" width="15" height="338" />
+    <rect x="345" y="56" width="15" height="338" />
+    <rect x="401" y="56" width="15" height="338" />
+  </g>
+  <!-- Horizontal wooden crossbar -->
+  <rect x="142" y="216" width="316" height="18" fill="url(#frameWood)" stroke="#140D09" stroke-width="2.6" />
+
+  <!-- Heavy Outer Timber Window Frame -->
+  <rect x="128" y="44" width="344" height="362" fill="none" stroke="url(#frameWood)" stroke-width="26" />
+  <rect x="116" y="32" width="368" height="386" fill="none" stroke="#160E09" stroke-width="4" />
+
+  <!-- Protruding Sunlit Wooden Window Sill -->
+  <rect x="104" y="406" width="392" height="24" rx="3" fill="url(#shutterWood)" stroke="#160E09" stroke-width="4" />
+  <line x1="112" y1="410" x2="488" y2="410" stroke="#D1A975" stroke-width="2.6" opacity="0.52" />
+
+  <!-- Small Terracotta Pot with Yellow Marigold sitting on the right window sill -->
+  <g transform="translate(420, 405)">
+    <polygon points="-14,-24 14,-24 10,0 -10,0" fill="#A6553E" stroke="#18100C" stroke-width="2.8" stroke-linejoin="round" />
+    <rect x="-16" y="-28" width="32" height="6" rx="2" fill="#B86248" stroke="#18100C" stroke-width="2.4" />
+    <path d="M 0 -28 Q -12 -46, -20 -42 M 0 -28 Q 10 -48, 22 -42 M 0 -28 L 0 -52"
+          fill="none" stroke="#3B6937" stroke-width="3.6" stroke-linecap="round" />
+    <circle cx="-12" cy="-48" r="7" fill="#E8A838" stroke="#18100C" stroke-width="2" />
+    <circle cx="8" cy="-54" r="8" fill="#F2BE46" stroke="#18100C" stroke-width="2" />
+    <circle cx="18" cy="-44" r="6" fill="#E39D2E" stroke="#18100C" stroke-width="2" />
+  </g>
+</svg>

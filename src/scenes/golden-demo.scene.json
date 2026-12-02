@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "golden_demo_the_last_cup",
+  "title": "The Last Cup",
+  "subtitle": "Late-night café storytelling demo — 2.5D parallax, analytical IK, prop handoff & emotional arc",
+  "fps": 30,
+  "duration": 14.0,
+  "width": 1080,
+  "height": 1920,
+  "environment": "midnight_cafe_counter",
+  "lighting": {
+    "grade": "warm_noir",
+    "keyLightPos": { "x": 540, "y": 480 },
+    "keyLightColor": "#FFB964",
+    "keyLightIntensity": 0.92,
+    "ambientColor": "#1B263B",
+    "rimLightColor": "#FFD59A",
+    "rimLightIntensity": 0.85,
+    "rainIntensity": 0.85,
+    "dustMotes": 0.75,
+    "vignetteStrength": 0.72
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo",
+      "skin": "slate_hoodie",
+      "hairStyle": "tousled_crop",
+      "glasses": false,
+      "scale": 0.96,
+      "basePos": { "x": 316, "y": 1485 },
+      "zDepth": 0.96,
+      "seated": true,
+      "initialFacing": 1,
+      "motions": [
+        { "start": 0.0, "end": 5.3, "clip": "slumped_sit", "blendIn": 0.25 },
+        { "start": 5.3, "end": 8.6, "clip": "seated_attentive", "blendIn": 0.55 },
+        { "start": 8.6, "end": 11.4, "clip": "reach_pickup_hold", "blendIn": 0.45 },
+        { "start": 11.4, "end": 14.0, "clip": "toast_cheers", "blendIn": 0.45 }
+      ],
+      "emotions": [
+        {
+          "time": 0.0,
+          "emotion": "exhausted",
+          "intensity": 0.95,
+          "lookAt": { "type": "world", "x": 500, "y": 1120 },
+          "headTiltOffset": 5
+        },
+        {
+          "time": 3.1,
+          "emotion": "dejected",
+          "intensity": 0.9,
+          "lookAt": { "type": "world", "x": 495, "y": 1110 },
+          "headTiltOffset": 4
+        },
+        {
+          "time": 4.9,
+          "emotion": "surprised",
+          "intensity": 0.92,
+          "lookAt": { "type": "prop", "id": "coffee_mug" },
+          "headTiltOffset": -3
+        },
+        {
+          "time": 6.1,
+          "emotion": "curious",
+          "intensity": 0.88,
+          "lookAt": { "type": "character", "id": "mina" },
+          "headTiltOffset": -4
+        },
+        {
+          "time": 7.9,
+          "emotion": "touched",
+          "intensity": 0.9,
+          "lookAt": { "type": "prop", "id": "coffee_mug" },
+          "headTiltOffset": 1
+        },
+        {
+          "time": 9.8,
+          "emotion": "warm_smile",
+          "intensity": 0.95,
+          "lookAt": { "type": "character", "id": "mina" },
+          "headTiltOffset": -2
+        },
+        {
+          "time": 11.8,
+          "emotion": "cheerful",
+          "intensity": 0.92,
+          "lookAt": { "type": "character", "id": "mina" },
+          "headTiltOffset": -4
+        }
+      ]
+    },
+    {
+      "id": "mina",
+      "name": "Mina",
+      "skin": "ochre_trench",
+      "hairStyle": "espresso_bob",
+      "glasses": true,
+      "scale": 0.96,
+      "basePos": { "x": 960, "y": 1478 },
+      "zDepth": 0.98,
+      "seated": false,
+      "initialFacing": -1,
+      "motions": [
+        {
+          "start": 0.0,
+          "end": 2.9,
+          "clip": "carry_walk",
+          "fromPos": { "x": 965, "y": 1478 },
+          "toPos": { "x": 756, "y": 1478 },
+          "blendIn": 0.2
+        },
+        {
+          "start": 2.9,
+          "end": 4.2,
+          "clip": "reach_place",
+          "toPos": { "x": 756, "y": 1478 },
+          "blendIn": 0.35
+        },
+        {
+          "start": 4.2,
+          "end": 5.8,
+          "clip": "slide_push",
+          "toPos": { "x": 756, "y": 1478 },
+          "blendIn": 0.3
+        },
+        {
+          "start": 5.8,
+          "end": 8.6,
+          "clip": "lean_counter",
+          "toPos": { "x": 756, "y": 1478 },
+          "blendIn": 0.45
+        },
+        {
+          "start": 8.6,
+          "end": 11.4,
+          "clip": "nod_warm",
+          "toPos": { "x": 756, "y": 1478 },
+          "blendIn": 0.4
+        },
+        {
+          "start": 11.4,
+          "end": 14.0,
+          "clip": "wave_subtle",
+          "toPos": { "x": 756, "y": 1478 },
+          "blendIn": 0.4
+        }
+      ],
+      "emotions": [
+        {
+          "time": 0.0,
+          "emotion": "warm_smile",
+          "intensity": 0.75,
+          "lookAt": { "type": "character", "id": "leo" },
+          "headTiltOffset": -2
+        },
+        {
+          "time": 3.4,
+          "emotion": "curious",
+          "intensity": 0.72,
+          "lookAt": { "type": "prop", "id": "coffee_mug" },
+          "headTiltOffset": 3
+        },
+        {
+          "time": 5.8,
+          "emotion": "warm_smile",
+          "intensity": 0.96,
+          "lookAt": { "type": "character", "id": "leo" },
+          "headTiltOffset": -6
+        },
+        {
+          "time": 9.2,
+          "emotion": "touched",
+          "intensity": 0.85,
+          "lookAt": { "type": "character", "id": "leo" },
+          "headTiltOffset": -4
+        },
+        {
+          "time": 11.5,
+          "emotion": "cheerful",
+          "intensity": 0.96,
+          "lookAt": { "type": "character", "id": "leo" },
+          "headTiltOffset": -7
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coffee_mug",
+      "type": "steaming_mug",
+      "zDepth": 1.0,
+      "scale": 1.02,
+      "tracks": [
+        {
+          "start": 0.0,
+          "end": 3.85,
+          "mode": "held_right",
+          "holderId": "mina",
+          "handOffset": { "x": -12, "y": 16 },
+          "steamIntensity": 0.9
+        },
+        {
+          "start": 3.85,
+          "end": 4.35,
+          "mode": "world",
+          "fromPos": { "x": 608, "y": 1092 },
+          "toPos": { "x": 608, "y": 1092 },
+          "steamIntensity": 0.95
+        },
+        {
+          "start": 4.35,
+          "end": 5.65,
+          "mode": "slide",
+          "holderId": "mina",
+          "driveHandIK": true,
+          "fromPos": { "x": 608, "y": 1092 },
+          "toPos": { "x": 488, "y": 1092 },
+          "handOffset": { "x": 22, "y": -18 },
+          "easing": "easeOutCubic",
+          "steamIntensity": 1.0
+        },
+        {
+          "start": 5.65,
+          "end": 8.95,
+          "mode": "world",
+          "fromPos": { "x": 488, "y": 1092 },
+          "toPos": { "x": 488, "y": 1092 },
+          "steamIntensity": 0.95
+        },
+        {
+          "start": 8.95,
+          "end": 9.45,
+          "mode": "world",
+          "holderId": "leo",
+          "driveHandIK": true,
+          "fromPos": { "x": 488, "y": 1092 },
+          "toPos": { "x": 488, "y": 1092 },
+          "handOffset": { "x": -14, "y": -18 },
+          "steamIntensity": 0.95
+        },
+        {
+          "start": 9.45,
+          "end": 14.0,
+          "mode": "held_right",
+          "holderId": "leo",
+          "fromPos": { "x": 488, "y": 1092 },
+          "handOffset": { "x": 6, "y": 20 },
+          "steamIntensity": 0.92
+        }
+      ]
+    },
+    {
+      "id": "note_card",
+      "type": "folded_note",
+      "zDepth": 0.99,
+      "scale": 0.95,
+      "tracks": [
+        {
+          "start": 0.0,
+          "end": 4.4,
+          "mode": "world",
+          "fromPos": { "x": 572, "y": 1086 },
+          "toPos": { "x": 572, "y": 1086 },
+          "rotation": -6
+        },
+        {
+          "start": 4.4,
+          "end": 5.6,
+          "mode": "slide",
+          "fromPos": { "x": 572, "y": 1086 },
+          "toPos": { "x": 546, "y": 1090 },
+          "easing": "easeOutCubic",
+          "rotation": -3
+        },
+        {
+          "start": 5.6,
+          "end": 14.0,
+          "mode": "world",
+          "fromPos": { "x": 546, "y": 1090 },
+          "toPos": { "x": 546, "y": 1090 },
+          "rotation": -3
+        }
+      ]
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "shot_01_establish",
+      "label": "01 · Establishing Push-In",
+      "start": 0.0,
+      "end": 3.0,
+      "from": { "x": 540, "y": 985, "zoom": 1.0, "roll": 0 },
+      "to": { "x": 532, "y": 962, "zoom": 1.12, "roll": -0.3 },
+      "easing": "easeInOutSine",
+      "transition": "cut",
+      "handheldAmount": 0.22,
+      "bgBlur": 0.0
+    },
+    {
+      "id": "shot_02_mcu_leo",
+      "label": "02 · MCU Leo & Mug Arrival",
+      "start": 3.0,
+      "end": 5.8,
+      "from": { "x": 388, "y": 955, "zoom": 2.02, "roll": 0.25 },
+      "to": { "x": 424, "y": 962, "zoom": 1.88, "roll": 0 },
+      "easing": "easeInOutCubic",
+      "transition": "cut",
+      "handheldAmount": 0.32,
+      "bgBlur": 0.65
+    },
+    {
+      "id": "shot_03_two_shot",
+      "label": "03 · Counter Two-Shot",
+      "start": 5.8,
+      "end": 8.6,
+      "from": { "x": 582, "y": 955, "zoom": 1.36, "roll": -0.2 },
+      "to": { "x": 532, "y": 962, "zoom": 1.28, "roll": 0.1 },
+      "easing": "easeInOutSine",
+      "transition": "cut",
+      "handheldAmount": 0.24,
+      "bgBlur": 0.25
+    },
+    {
+      "id": "shot_04_cu_pickup",
+      "label": "04 · Close-Up Warmth & Lift",
+      "start": 8.6,
+      "end": 11.4,
+      "from": { "x": 392, "y": 958, "zoom": 2.1, "roll": 0.2 },
+      "to": { "x": 388, "y": 925, "zoom": 1.98, "roll": -0.15 },
+      "easing": "easeInOutCubic",
+      "transition": "cut",
+      "handheldAmount": 0.3,
+      "bgBlur": 0.72
+    },
+    {
+      "id": "shot_05_wide_finale",
+      "label": "05 · Crane Pull-Back Finale",
+      "start": 11.4,
+      "end": 14.0,
+      "from": { "x": 534, "y": 955, "zoom": 1.24, "roll": 0 },
+      "to": { "x": 540, "y": 985, "zoom": 1.0, "roll": 0 },
+      "easing": "easeOutCubic",
+      "transition": "cut",
+      "handheldAmount": 0.18,
+      "bgBlur": 0.0
+    }
+  ]
+}

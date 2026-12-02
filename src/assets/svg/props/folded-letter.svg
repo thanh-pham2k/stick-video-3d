@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" data-pivot="48,38">
+  <defs>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF2DF" />
+      <stop offset="100%" stop-color="#DFCFAF" />
+    </linearGradient>
+  </defs>
+
+  <g transform="rotate(-10 48 36)">
+    <!-- Folded vintage airmail envelope -->
+    <rect x="14" y="16" width="68" height="44" rx="4" fill="url(#paperGrad)" stroke="#111116" stroke-width="3.8" />
+    <!-- Envelope flap lines -->
+    <path d="M 15 18 L 48 41 L 81 18" fill="none" stroke="#111116" stroke-width="3.0" stroke-linejoin="round" />
+    <path d="M 16 58 L 36 42 M 80 58 L 60 42" fill="none" stroke="#8C7A5B" stroke-width="2.0" opacity="0.55" />
+    <!-- Vintage red wax/postage stamp -->
+    <rect x="62" y="22" width="13" height="14" rx="1.5" fill="#B83A30" stroke="#111116" stroke-width="1.8" />
+    <circle cx="68.5" cy="29" r="3" fill="#F5DF98" />
+  </g>
+</svg>
